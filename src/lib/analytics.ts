@@ -1,5 +1,5 @@
 /**
- * Meta Pixel conversion tracking.
+ * Meta Pixel and GA4 conversion tracking.
  *
  * 🚨 Why this exists. The pixel in index.html only ever fired `init` + `PageView`: zero
  * conversion events, not even the click to WhatsApp — which IS the conversion path of this
@@ -17,12 +17,39 @@
  * "clicked through to WhatsApp", nothing more.
  */
 
-import { hashContact, type ContactInput, type HashedUserData } from "./metaMatch";
+import { hashContact, type ContactInput, type HashedUserData } from "./metaMatch.ts";
 
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
   }
+}
+
+/**
+ * One GA4 `page_view` per route.
+ *
+ * index.html configures the tag with `send_page_view: false`, so this call is the
+ * only hit: the first mount is the landing, and each later pathname/search change
+ * is the next page. Sending it again from `gtag('config')` would double-count.
+ */
+export function trackPageView(): void {
+  try {
+    window.gtag?.("event", "page_view", {
+      page_title: document.title,
+      page_location: window.location.href,
+      page_path: `${window.location.pathname}${window.location.search}`,
+    });
+  } catch {
+    /* analytics must not break navigation */
+  }
+}
+
+/** The public form lives on two routes; GA splits them with `form_name`. */
+function leadFormName(): "contacto" | "abrir_cuenta" {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  return path === "/contacto" ? "contacto" : "abrir_cuenta";
 }
 
 const WHATSAPP_PREFIX = "https://wa.me/";
@@ -50,6 +77,13 @@ export function trackWhatsappLeads(): () => void {
       window.fbq?.("track", "Lead", customData, { eventID: eventId });
     } catch {
       /* the pixel may be blocked by an ad blocker; that is not an error for the user */
+    }
+    // Own try, after the pixel: a thrown gtag must not swallow the Meta call above
+    // or the server copy below.
+    try {
+      window.gtag?.("event", "generate_lead");
+    } catch {
+      /* same rule as the pixel: analytics must not break the click */
     }
     // 🚨 Outside the pixel's try, on purpose: when an ad blocker removes `fbq`, this is the only
     // copy of the conversion that reaches Meta — which is the whole reason the server copy exists.
@@ -82,6 +116,11 @@ export function trackLeadFormSubmit(intent: "account" | "question", contact: Con
     window.fbq?.("track", "CompleteRegistration", customData, { eventID: eventId });
   } catch {
     /* el pixel puede estar bloqueado; no es un error para el visitante */
+  }
+  try {
+    window.gtag?.("event", "generate_lead", { form_name: leadFormName() });
+  } catch {
+    /* igual que el pixel: la analítica no puede romper el envío */
   }
   // Los datos de contacto viajan SOLO cifrados: ver `lib/metaMatch.ts`.
   hashContact(contact)

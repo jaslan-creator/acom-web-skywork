@@ -31,6 +31,31 @@
     }
   </script>
   <!-- End Facebook Pixel Code -->
+
+  <!-- Google tag (gtag.js)
+       Misma carga que el pixel: un script en el head, el archivo externo solo si el host
+       corresponde, y los eventos de conversión salen de src/lib/analytics.ts.
+       A diferencia del pixel, también corre en los previews de este proyecto
+       (acom-web-skywork*.vercel.app): el /g/collect tiene que poder verse antes de
+       mergear. localhost queda fuera, por la misma razón que el pixel.
+       send_page_view false: el config no manda la visita. La manda el router, una
+       vez por cambio de ruta, incluida la primera. -->
+  <script>
+    (function () {
+      var h = location.hostname;
+      var preview = h.indexOf('acom-web-skywork') === 0 && h.slice(-11) === '.vercel.app';
+      if (['acomve.com', 'www.acomve.com'].indexOf(h) === -1 && !preview) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-XW6VNVLFK5', { send_page_view: false });
+      var t = document.createElement('script');
+      t.async = true;
+      t.src = 'https://www.googletagmanager.com/gtag/js?id=G-XW6VNVLFK5';
+      var s = document.getElementsByTagName('script')[0];
+      s.parentNode.insertBefore(t, s);
+    })();
+  </script>
 </head>
 
 <body>
