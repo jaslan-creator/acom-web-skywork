@@ -105,6 +105,11 @@ test("el CSP deja entrar a GA4 y a los dos hosts de Meta que la consola bloquea,
     assert.ok(sources("connect-src").includes(host), host);
   }
   assert.ok(sources("connect-src").includes("https://*.analytics.google.com"));
+  // Chrome no trata `*.analytics.google.com` como el apex. gtag.js manda el
+  // /g/collect a ese apex, y el ping de signals a stats.g.doubleclick.net.
+  for (const host of ["https://analytics.google.com", "https://stats.g.doubleclick.net"]) {
+    assert.ok(sources("connect-src").includes(host), host);
+  }
   // Hostnames exactos leídos de la consola de www.acomve.com. Un comodín
   // `*.a.run.app` o `*.on.aws` abriría cualquier servicio de esas plataformas.
   for (const host of [
