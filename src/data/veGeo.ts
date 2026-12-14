@@ -1,6 +1,6 @@
 // ARCHIVO GENERADO — no editar a mano.
 //   railway run -s zentral-erp-sync -- .venv/bin/python scripts/gen_ve_cities.py --write
-// Corte: 2026-08-28 04:17 UTC  ·  138 ciudades en 24 estados.
+// Corte: 2026-12-14 19:53 UTC  ·  143 ciudades en 24 estados.
 //
 // Copia para el sitio público del catálogo `res.country.city` de Odoo. La escribe la MISMA corrida que
 // genera `FMAPP/src/lib/veCities.ts`, así que las dos no pueden divergir salvo que alguien edite
@@ -61,7 +61,7 @@ export const VE_CITIES: Record<VeState, readonly string[]> = {
   "Portuguesa": ["Acarigua", "Araure", "Guanare", "Guanarito", "Villa Bruzual"],
   "Sucre": ["Carúpano", "Cumanacoa", "Cumaná"],
   "Trujillo": ["Boconó", "Trujillo", "Valera"],
-  "Táchira": ["Palmira", "San Cristóbal", "San Juan de Colón", "Táriba"],
+  "Táchira": ["La Fría", "La Grita", "Palmira", "Rubio", "San Antonio del Táchira", "San Cristóbal", "San Juan de Colón", "Táriba", "Ureña"],
   "Yaracuy": ["Chivacoa", "Nirgua", "San Felipe", "Yaritagua"],
   "Zulia": ["Bachaquero", "Cabimas", "Caja Seca", "Ciudad Ojeda", "El Caujaro", "El Mojan", "Las Piedras", "Los Puertos de Altagracia", "Machiques", "Maracaibo", "Mene Grande", "Perijá", "Pueblo Nuevo", "Punta Gorda", "San Carlos", "San Francisco", "Santa Bárbara del Zulia", "Tia Juana", "Villa del Rosario"],
 };
@@ -118,7 +118,7 @@ export const VE_CITY_IDS: Record<VeState, Readonly<Record<string, number>>> = {
   "Portuguesa": { "Acarigua": 624, "Araure": 644, "Guanare": 622, "Guanarito": 724, "Villa Bruzual": 702 },
   "Sucre": { "Carúpano": 627, "Cumanacoa": 685, "Cumaná": 37 },
   "Trujillo": { "Boconó": 659, "Trujillo": 653, "Valera": 631 },
-  "Táchira": { "Palmira": 693, "San Cristóbal": 167, "San Juan de Colón": 674, "Táriba": 646 },
+  "Táchira": { "La Fría": 756, "La Grita": 757, "Palmira": 693, "Rubio": 755, "San Antonio del Táchira": 753, "San Cristóbal": 167, "San Juan de Colón": 674, "Táriba": 646, "Ureña": 754 },
   "Yaracuy": { "Chivacoa": 667, "Nirgua": 669, "San Felipe": 623, "Yaritagua": 642 },
   "Zulia": { "Bachaquero": 684, "Cabimas": 617, "Caja Seca": 52, "Ciudad Ojeda": 619, "El Caujaro": 730, "El Mojan": 746, "Las Piedras": 722, "Los Puertos de Altagracia": 727, "Machiques": 42, "Maracaibo": 49, "Mene Grande": 750, "Perijá": 694, "Pueblo Nuevo": 748, "Punta Gorda": 44, "San Carlos": 723, "San Francisco": 698, "Santa Bárbara del Zulia": 664, "Tia Juana": 738, "Villa del Rosario": 48 },
 };
@@ -304,4 +304,9 @@ export const VE_CITY_ZONE: Record<number, readonly [VeRegion, string]> = {
   750: ["Zuliana", "Costa Oriental del Lago"],
   751: ["Capital", "Caracas"],
   752: ["Capital", "Altos Mirandinos"],
+  753: ["Andina", "Táchira"],
+  754: ["Andina", "Táchira"],
+  755: ["Andina", "Táchira"],
+  756: ["Andina", "Táchira"],
+  757: ["Andina", "Táchira"],
 };
