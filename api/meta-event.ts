@@ -1,5 +1,5 @@
 /**
- * `/api/meta-event` — reenvía `Lead` y `CompleteRegistration` a la Conversions API de Meta.
+ * `/api/meta-event` — reenvía `PageView`, `Lead` y `CompleteRegistration` a la Conversions API de Meta.
  *
  * 🚨 Existe porque el pixel del navegador solo no alcanza: un bloqueador de anuncios o Safari/iOS
  * se lo comen y la conversión desaparece sin dejar rastro. El navegador manda acá el MISMO evento

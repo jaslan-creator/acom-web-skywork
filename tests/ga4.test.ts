@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-import { trackLeadFormSubmit, trackPageView, trackWhatsappLeads } from "../src/lib/analytics.ts";
+import { trackLeadFormSubmit, trackMetaPageView, trackWhatsappLeads } from "../src/lib/analytics.ts";
 
 /**
  * GA4 se instala como el pixel: el snippet se EJECUTA, no se busca un texto.
- * `send_page_view: false` es el contrato contra el doble conteo: el config no
- * manda la visita, la manda `trackPageView` una vez por ruta.
+ * El config no apaga `send_page_view`: la carga la cuenta gtag y los cambios de
+ * historial los cuenta la medición mejorada. Un page_view manual los doblaría.
  */
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -41,7 +41,7 @@ function runOn(hostname: string) {
   };
 }
 
-test("en producción y en los previews de este proyecto GA4 carga sin page_view automático", () => {
+test("en producción y en los previews el config de GA4 no apaga el page_view automático", () => {
   for (const host of [
     "acomve.com",
     "www.acomve.com",
@@ -53,15 +53,13 @@ test("en producción y en los previews de este proyecto GA4 carga sin page_view 
     assert.deepEqual(inserted, ["https://www.googletagmanager.com/gtag/js?id=G-XW6VNVLFK5"], host);
     assert.equal(calls.length, 2, host);
     assert.equal(calls[0][0], "js", host);
-    // El objeto nace dentro del vm: otro prototipo, así que no se compara el objeto entero.
-    const config = calls[1][2] as { send_page_view?: boolean };
     assert.equal(calls[1][0], "config", host);
     assert.equal(calls[1][1], "G-XW6VNVLFK5", host);
-    assert.equal(config.send_page_view, false, host);
+    assert.equal(calls[1][2], undefined, `${host}: send_page_view:false cortaría el historial`);
     assert.equal(
       calls.some((call) => call.includes("page_view")),
       false,
-      `${host}: el config no puede mandar page_view`,
+      `${host}: el snippet no manda un page_view propio`,
     );
   }
 });
@@ -169,20 +167,37 @@ function installBrowser(pathname: string, search = "") {
   return { fbq, gtag, beacons };
 }
 
-test("trackPageView manda una sola visita con la ruta actual", () => {
-  const { gtag } = installBrowser("/preguntas-frecuentes", "?q=envio");
-  trackPageView();
-  assert.deepEqual(gtag, [
-    [
-      "event",
-      "page_view",
-      {
-        page_title: "ACOM Trading",
-        page_location: "https://www.acomve.com/preguntas-frecuentes?q=envio",
-        page_path: "/preguntas-frecuentes?q=envio",
-      },
-    ],
-  ]);
+test("el PageView de un cambio de ruta comparte event_id con la Conversions API", () => {
+  const bodies: string[] = [];
+  const { fbq } = installBrowser("/contacto");
+  (navigator as Navigator & { sendBeacon: (url: string, body?: string) => boolean }).sendBeacon = (url, body) => {
+    assert.equal(url, "/api/meta-event");
+    bodies.push(String(body));
+    return true;
+  };
+  trackMetaPageView();
+  assert.equal(fbq.length, 1);
+  assert.equal(fbq[0][0], "track");
+  assert.equal(fbq[0][1], "PageView");
+  const eventId = (fbq[0][3] as { eventID: string }).eventID;
+  assert.match(eventId, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
+  assert.deepEqual(JSON.parse(bodies[0]), {
+    eventName: "PageView",
+    eventId,
+    eventSourceUrl: "https://www.acomve.com/contacto",
+  });
+});
+
+test("sin pixel no hay PageView ni en el navegador ni en el servidor", () => {
+  const bodies: string[] = [];
+  installBrowser("/");
+  window.fbq = undefined;
+  (navigator as Navigator & { sendBeacon: (url: string, body?: string) => boolean }).sendBeacon = (_url, body) => {
+    bodies.push(String(body));
+    return true;
+  };
+  trackMetaPageView();
+  assert.deepEqual(bodies, []);
 });
 
 test("el clic de WhatsApp sigue mandando Lead a Meta y además generate_lead a GA4", () => {

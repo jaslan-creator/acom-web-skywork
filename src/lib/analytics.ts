@@ -28,22 +28,27 @@ declare global {
 }
 
 /**
- * One GA4 `page_view` per route.
+ * PageView de un cambio de ruta, pixel y servidor con el mismo id.
  *
- * index.html configures the tag with `send_page_view: false`, so this call is the
- * only hit: the first mount is the landing, and each later pathname/search change
- * is the next page. Sending it again from `gtag('config')` would double-count.
+ * La carga inicial la manda el snippet de index.html. Layout no llama esto en el
+ * primer render: si lo hiciera, la visita de entrada contaría dos veces. Sin `fbq`
+ * (preview, localhost, bloqueador) no se manda nada: el servidor tiene que coincidir
+ * con el pixel, no inventar visitas que el navegador no registró.
  */
-export function trackPageView(): void {
+export function trackMetaPageView(): void {
+  if (typeof window.fbq !== "function") return;
+  let eventId: string;
   try {
-    window.gtag?.("event", "page_view", {
-      page_title: document.title,
-      page_location: window.location.href,
-      page_path: `${window.location.pathname}${window.location.search}`,
-    });
+    eventId = crypto.randomUUID();
   } catch {
-    /* analytics must not break navigation */
+    return;
   }
+  try {
+    window.fbq("track", "PageView", {}, { eventID: eventId });
+  } catch {
+    /* el pixel puede fallar; la copia del servidor igual sale, con el mismo id */
+  }
+  sendServerEvent("PageView", eventId);
 }
 
 /** The public form lives on two routes; GA splits them with `form_name`. */
@@ -138,9 +143,9 @@ export function trackLeadFormSubmit(intent: "account" | "question", contact: Con
  * mismo origen, así que el CSP (`connect-src 'self'`) no se toca.
  */
 export function sendServerEvent(
-  eventName: "Lead" | "CompleteRegistration",
+  eventName: "PageView" | "Lead" | "CompleteRegistration",
   eventId: string,
-  customData: Record<string, string>,
+  customData?: Record<string, string>,
   userData?: HashedUserData,
 ): void {
   try {

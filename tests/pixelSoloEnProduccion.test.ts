@@ -26,10 +26,20 @@ function pixelScript(): string {
   return pixel[0];
 }
 
+const EVENT_ID = "3b241101-e2bb-4255-8caf-4136c566a962";
+
 function runOn(hostname: string) {
   const inserted: string[] = [];
+  const beacons: string[] = [];
   const sandbox: Record<string, unknown> = {
-    location: { hostname },
+    location: { hostname, href: `https://${hostname}/` },
+    crypto: { randomUUID: () => EVENT_ID },
+    navigator: {
+      sendBeacon: (_url: string, body: string) => {
+        beacons.push(body);
+        return true;
+      },
+    },
     document: {
       createElement: () => ({}),
       getElementsByTagName: () => [
@@ -42,15 +52,25 @@ function runOn(hostname: string) {
   const fbq = sandbox.fbq as { queue?: ArrayLike<ArrayLike<unknown>> } | undefined;
   // `Array.from` del lado del test: un arreglo nacido dentro del sandbox tiene otro prototipo y la
   // comparación estricta lo rechaza aunque el contenido sea idéntico.
-  return { fbq, inserted, calls: Array.from(fbq?.queue ?? [], (args) => Array.from(args)) };
+  return { fbq, inserted, beacons, calls: Array.from(fbq?.queue ?? [], (args) => Array.from(args)) };
 }
 
 test("en producción el pixel carga, se inicializa y registra la visita", () => {
   for (const host of ALLOWED_HOSTS) {
-    const { fbq, inserted, calls } = runOn(host);
+    const { fbq, inserted, calls, beacons } = runOn(host);
     assert.ok(fbq, `${host}: fbq tiene que existir`);
     assert.deepEqual(inserted, ["https://connect.facebook.net/en_US/fbevents.js"], host);
-    assert.deepEqual(calls, [["init", "1274191492980071"], ["track", "PageView"]], host);
+    assert.deepEqual(calls[0], ["init", "1274191492980071"], host);
+    assert.equal(calls[1][0], "track", host);
+    assert.equal(calls[1][1], "PageView", host);
+    // El objeto de opciones nace en el vm: se lee el id, no se compara el objeto.
+    const eventId = (calls[1][3] as { eventID?: string }).eventID;
+    assert.equal(eventId, EVENT_ID, host);
+    assert.deepEqual(JSON.parse(beacons[0]), {
+      eventName: "PageView",
+      eventId: EVENT_ID,
+      eventSourceUrl: `https://${host}/`,
+    });
   }
 });
 
