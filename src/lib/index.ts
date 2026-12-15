@@ -112,7 +112,7 @@ export const BUSINESS_CONFIG = {
   SOCIAL_MEDIA: {
     FACEBOOK: "https://www.facebook.com/acom.ve",
     INSTAGRAM: "https://www.instagram.com/acom_ve",
-    LINKEDIN: "https://www.linkedin.com/company/acomrading",
+    LINKEDIN: "https://www.linkedin.com/company/acomtrading",
   },
 } as const;
 
