@@ -26,11 +26,50 @@
         s.parentNode.insertBefore(t, s)
       }(window, document, 'script',
         'https://connect.facebook.net/en_US/fbevents.js');
+      // El pixel, si no, manda otro PageView en cada pushState con un eventID propio
+      // (ob3_plugin-set_…) y descarta el track manual. El de la ruta lo manda Layout,
+      // con el mismo id que /api/meta-event. Estas dos líneas van antes de init.
+      fbq.disablePushState = true;
+      fbq.allowDuplicatePageViews = true;
       fbq('init', '1274191492980071');
-      fbq('track', 'PageView');
+      // El mismo event_id viaja al pixel y a /api/meta-event. Meta cuenta una sola visita.
+      var eventId = crypto.randomUUID();
+      fbq('track', 'PageView', {}, { eventID: eventId });
+      try {
+        var body = JSON.stringify({
+          eventName: 'PageView',
+          eventId: eventId,
+          eventSourceUrl: location.href
+        });
+        if (!navigator.sendBeacon || !navigator.sendBeacon('/api/meta-event', body)) {
+          fetch('/api/meta-event', { method: 'POST', body: body, keepalive: true }).catch(function () {});
+        }
+      } catch (e) {}
     }
   </script>
   <!-- End Facebook Pixel Code -->
+
+  <!-- Google tag (gtag.js)
+       El config manda el page_view de la carga. Los cambios de historial los cuenta la
+       medición mejorada de GA4: un page_view manual en cada ruta los contaría dos veces.
+       Los generate_lead salen de src/lib/analytics.ts. También corre en los previews de
+       este proyecto (acom-web-skywork*.vercel.app). localhost queda fuera. -->
+  <script>
+    (function () {
+      var h = location.hostname;
+      var preview = h.indexOf('acom-web-skywork') === 0 && h.slice(-11) === '.vercel.app';
+      if (['acomve.com', 'www.acomve.com'].indexOf(h) === -1 && !preview) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-XW6VNVLFK5');
+      var t = document.createElement('script');
+      t.async = true;
+      t.src = 'https://www.googletagmanager.com/gtag/js?id=G-XW6VNVLFK5';
+      var s = document.getElementsByTagName('script')[0];
+      s.parentNode.insertBefore(t, s);
+    })();
+  </script>
 </head>
 
 <body>

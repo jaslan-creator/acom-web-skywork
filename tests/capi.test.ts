@@ -36,6 +36,30 @@ test("userData: se descartan claves ajenas y valores que no son hash", () => {
   assert.deepEqual(ev.userData, { em: HEX });
 });
 
+test("PageView se acepta y sale con el mismo id, sin datos de más", () => {
+  const ev = validateEvent(
+    body({ eventName: "PageView", eventSourceUrl: `${SITE}/contacto` }),
+    SITE,
+  ) as IncomingEvent;
+  const p = buildCapiPayload(ev, {
+    ip: "1.2.3.4",
+    userAgent: "UA",
+    fbp: "fb.1.x",
+    fbc: "fb.1.y",
+    nowSeconds: 1700000000,
+  });
+  const d = p.data[0] as Record<string, any>;
+  assert.equal(d.event_name, "PageView");
+  assert.equal(d.event_id, UUID);
+  assert.equal(d.action_source, "website");
+  assert.equal(d.event_source_url, `${SITE}/contacto`);
+  assert.equal(d.user_data.client_ip_address, "1.2.3.4");
+  assert.equal(d.user_data.client_user_agent, "UA");
+  assert.equal(d.user_data.fbp, "fb.1.x");
+  assert.equal(d.user_data.fbc, "fb.1.y");
+  assert.equal("custom_data" in d, false);
+});
+
 test("buildCapiPayload arma el evento de servidor", () => {
   const ev = validateEvent(body({ userData: { em: HEX } }), SITE) as IncomingEvent;
   const p = buildCapiPayload(ev, { ip: "1.2.3.4", userAgent: "UA", fbp: "fb.1.x", nowSeconds: 1700000000 });

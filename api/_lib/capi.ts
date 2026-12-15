@@ -11,7 +11,7 @@
 import type { HashedUserData } from "../../src/lib/metaMatch.ts";
 
 export const PIXEL_ID = "1274191492980071";
-export const ALLOWED_EVENTS = ["Lead", "CompleteRegistration"] as const;
+export const ALLOWED_EVENTS = ["PageView", "Lead", "CompleteRegistration"] as const;
 export const ALLOWED_HOSTS = ["acomve.com", "www.acomve.com"];
 
 const MAX_BODY_BYTES = 4096;

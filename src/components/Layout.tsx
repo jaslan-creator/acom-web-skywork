@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { Menu, X, MessageSquare, Phone, Mail, MapPin, Facebook, Instagram, Linkedin, LogIn } from "lucide-react";
 import { ROUTE_PATHS, BUSINESS_CONFIG } from "@/lib/index";
 import { brands, categoriesProse } from "@/data/index";
-import { trackWhatsappLeads } from "@/lib/analytics";
+import { trackMetaPageView, trackWhatsappLeads } from "@/lib/analytics";
 import { IMAGES } from "@/assets/images";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -33,6 +33,17 @@ export function Layout({ children }: LayoutProps) {
   // Conversion tracking for every WhatsApp link on the site. Mounted once, here, because the
   // Layout wraps all routes — see src/lib/analytics.ts for why it is delegated, not per-button.
   useEffect(() => trackWhatsappLeads(), []);
+
+  // The landing PageView is the snippet in index.html (it already has an event id and the
+  // server copy). This fires only on a later route, so the first page is not counted twice.
+  const landingPageView = useRef(true);
+  useEffect(() => {
+    if (landingPageView.current) {
+      landingPageView.current = false;
+      return;
+    }
+    trackMetaPageView();
+  }, [location.pathname, location.search]);
 
   // 🚨 «Home» salió del menú al entrar «Abrir cuenta», y no es una preferencia: con seis ítems la
   // barra ocupaba 1.241 de 1.280 px a 1440 y 986 de 1.018 a 1024 —39 y 32 px de aire—, y un
