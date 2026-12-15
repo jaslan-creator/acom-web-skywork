@@ -5,6 +5,7 @@ import {
   MessageSquare,
   Mail,
   Phone,
+  MapPin,
   CheckCircle2
 } from 'lucide-react';
 import { CTAButton } from '@/components/CTAButton';
@@ -199,8 +200,12 @@ export default function Contacto() {
                 <div className="flex items-center gap-3 text-muted-foreground">
                   <Phone className="w-5 h-5" />
                   <a href={`https://wa.me/${BUSINESS_CONFIG.WHATSAPP_PHONE}`} className="hover:text-primary transition-colors">
-                    +{BUSINESS_CONFIG.WHATSAPP_PHONE}
+                    {BUSINESS_CONFIG.PHONE_DISPLAY}
                   </a>
+                </div>
+                <div className="flex items-start gap-3 text-muted-foreground">
+                  <MapPin className="w-5 h-5 shrink-0 mt-0.5" />
+                  <span>{BUSINESS_CONFIG.ADDRESS}</span>
                 </div>
               </div>
             </motion.div>

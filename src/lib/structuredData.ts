@@ -13,9 +13,11 @@ const websiteId = `${SITE_ORIGIN}/#website`;
  * incompleto («falta url, sameAs, logo, address») teniendo los cuatro campos adentro. No faltaban
  * datos: faltaba que el primer objeto que cualquiera abriera fuera la identidad.
  *
- * 🚨 `@type` va como CADENA, jamás como arreglo. `["Organization","WholesaleStore"]` es correcto en
- * la norma y rompe a todo consumidor ingenuo que compare `@type === "Organization"`. El tipado
- * múltiple se conserva en `additionalType`, que es la escotilla que Schema.org documenta para eso.
+ * 🚨 `@type` va como CADENA, jamás como arreglo. Un arreglo rompe a todo consumidor ingenuo que
+ * compare `@type === "Organization"`.
+ *
+ * 🚨 No es LocalBusiness, Store ni WholesaleStore, y no lleva openingHours. Acom no atiende al
+ * público: un tipo de tienda implica un local de paso. La sede va en PostalAddress, nada más.
  *
  * Se emite en TODAS las páginas a propósito: es la identidad del sitio, no del documento, y ya se
  * repetía igual dentro del `@graph`. El `@id` la funde en una sola entidad con el segundo bloque.
@@ -24,7 +26,6 @@ function organizationNode() {
   return {
     "@id": organizationId,
     "@type": "Organization",
-    additionalType: "https://schema.org/WholesaleStore",
     name: PUBLIC_SITE.organization.name,
     alternateName: [...PUBLIC_SITE.organization.alternateName],
     legalName: PUBLIC_SITE.organization.legalName,
@@ -36,10 +37,7 @@ function organizationNode() {
     telephone: PUBLIC_SITE.organization.telephone,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18",
-      addressLocality: "Valencia",
-      addressRegion: "Carabobo",
-      addressCountry: "VE",
+      ...PUBLIC_SITE.organization.postalAddress,
     },
     areaServed: { "@type": "Country", name: "Venezuela" },
     // Derivado de PUBLIC_SITE, nunca re-tipeado: un contacto escrito a mano acá se pudre
@@ -52,7 +50,7 @@ function organizationNode() {
         email: PUBLIC_SITE.organization.email,
         telephone: PUBLIC_SITE.organization.telephone,
         areaServed: "VE",
-        availableLanguage: ["es"],
+        availableLanguage: "es",
       },
     ],
     sameAs: Object.values(PUBLIC_SITE.organization.socialMedia),

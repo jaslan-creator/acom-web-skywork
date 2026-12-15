@@ -339,7 +339,7 @@ export function Layout({ children }: LayoutProps) {
                 <li className="flex items-start gap-3">
                   <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                   <a href={whatsappLink} className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                    +{BUSINESS_CONFIG.WHATSAPP_PHONE}
+                    {BUSINESS_CONFIG.PHONE_DISPLAY}
                   </a>
                 </li>
                 <li className="flex items-start gap-3">

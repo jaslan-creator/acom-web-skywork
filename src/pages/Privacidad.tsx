@@ -40,7 +40,7 @@ export default function Privacidad() {
                             <section className="space-y-4">
                                 <h2 className="text-2xl font-bold text-primary">1. Información que Recopilamos</h2>
                                 <p className="text-muted-foreground leading-relaxed">
-                                    ACOM Trading C.A. recopila información personal necesaria para brindar nuestros servicios de distribución mayorista. Esta información puede incluir:
+                                    {BUSINESS_CONFIG.LEGAL_NAME} recopila información personal necesaria para brindar nuestros servicios de distribución mayorista. Esta información puede incluir:
                                 </p>
                                 <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                                     <li>Nombre y apellido del representante comercial</li>
@@ -126,7 +126,7 @@ export default function Privacidad() {
                                 </p>
                                 <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                                     <li>Email: {BUSINESS_CONFIG.EMAIL}</li>
-                                    <li>WhatsApp: +{BUSINESS_CONFIG.WHATSAPP_PHONE}</li>
+                                    <li>WhatsApp: {BUSINESS_CONFIG.PHONE_DISPLAY}</li>
                                     <li>Dirección: {BUSINESS_CONFIG.ADDRESS}</li>
                                 </ul>
                             </section>

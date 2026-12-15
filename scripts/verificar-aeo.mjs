@@ -83,11 +83,21 @@ for (const route of PUBLIC_ROUTES) {
   );
 
   const [identity, graphDocument] = blocks;
-  // `@type` como CADENA: `["Organization","WholesaleStore"]` es valido en la norma y rompe a todo
-  // consumidor ingenuo que compare por igualdad. El tipado multiple va en `additionalType`.
+  // `@type` como CADENA. Un arreglo es valido en la norma y rompe a todo consumidor ingenuo que
+  // compare por igualdad. Tampoco LocalBusiness/Store: Acom no atiende al publico.
   check(
     identity?.["@type"] === "Organization",
     `${route.path}: el 1er bloque JSON-LD debe ser "@type": "Organization" como cadena`,
+  );
+  const additionalType = identity?.additionalType;
+  const additionalText = Array.isArray(additionalType) ? additionalType.join(" ") : String(additionalType ?? "");
+  check(
+    !/Store|LocalBusiness/.test(additionalText) && !/Store|LocalBusiness/.test(String(identity?.["@type"] ?? "")),
+    `${route.path}: la identidad no puede ser LocalBusiness ni Store`,
+  );
+  check(
+    identity?.openingHours == null && identity?.openingHoursSpecification == null,
+    `${route.path}: la identidad no debe publicar horario de atencion`,
   );
   for (const field of ORGANIZATION_REQUIRED) {
     const value = identity?.[field];
@@ -137,6 +147,20 @@ if (existsSync(siteJsonPath)) {
       site.organization?.taxId === PUBLIC_SITE.organization.taxId,
       "/agent/site.json: el identificador fiscal no coincide con el manifiesto",
     );
+    check(
+      site.organization?.legalName === "Acom Trading, C.A.",
+      "/agent/site.json: la razon social no es la confirmada por el dueno",
+    );
+    check(
+      site.organization?.telephone === "+58 424 4567154",
+      "/agent/site.json: el telefono no es el confirmado por el dueno",
+    );
+    check(
+      site.organization?.address ===
+        "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18, Valencia, Estado Carabobo, Venezuela",
+      "/agent/site.json: la direccion no es la confirmada por el dueno",
+    );
+    check(!siteText.includes("openingHours"), "/agent/site.json: no debe publicar horario de atencion");
   } catch {
     failures.push("/agent/site.json no es JSON valido");
   }
@@ -383,6 +407,14 @@ if (existsSync(llmsPath)) {
   check(llms.includes("## How to reach a human"), "llms.txt: la guia en ingles no nombra el traspaso a una persona");
   check(llms.includes(`${SITE_ORIGIN}/agent-instructions.md`), "llms.txt: no enlaza las instrucciones para agentes");
   check(llms.includes("entrega la conversación a una persona"), "llms.txt: no nombra el traspaso a una persona");
+  check(llms.includes("+58 424 4567154"), "llms.txt: el telefono no es el confirmado por el dueno");
+  check(
+    llms.includes(
+      "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18, Valencia, Estado Carabobo, Venezuela",
+    ),
+    "llms.txt: la direccion no es la confirmada por el dueno",
+  );
+  check(!llms.includes("openingHours"), "llms.txt: no debe publicar horario de atencion");
   check(llms.includes("no realiza ventas al detal"), "llms.txt: falta el unico limite ya publicado (no se vende al detal)");
   check(llms.includes(`${SITE_ORIGIN}/agent/404.md`), "llms.txt: no enlaza el contenido de recuperacion");
   // El formulario NO se documenta: su envio va a un servicio externo tras un candado anti-bot y
@@ -408,6 +440,14 @@ if (existsSync(instructionsPath)) {
   check(instructions.includes("A human handoff is required"), "/agent-instructions.md: no exige el traspaso a una persona");
   check(instructions.includes("# Instrucciones para agentes (español)"), "/agent-instructions.md: falta la mitad en espanol");
   check(instructions.includes(PUBLIC_SITE.organization.taxId), "/agent-instructions.md: no publica el identificador fiscal");
+  check(instructions.includes("+58 424 4567154"), "/agent-instructions.md: el telefono no es el confirmado por el dueno");
+  check(
+    instructions.includes(
+      "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18, Valencia, Estado Carabobo, Venezuela",
+    ),
+    "/agent-instructions.md: la direccion no es la confirmada por el dueno",
+  );
+  check(!instructions.includes("openingHours"), "/agent-instructions.md: no debe publicar horario de atencion");
   for (const route of PUBLIC_ROUTES) {
     check(
       instructions.includes(`${SITE_ORIGIN}${route.agentMarkdownPath}`),
@@ -428,6 +468,19 @@ if (existsSync(recoveryPath)) {
   }
 }
 
+// 5-ter. La direccion y el telefono visibles (pie, /contacto, /sobre-acom) son los del dueno.
+const OFFICIAL_ADDRESS =
+  "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18, Valencia, Estado Carabobo, Venezuela";
+for (const path of ["/", "/contacto", "/sobre-acom"]) {
+  const file = htmlFile(path);
+  if (!existsSync(file)) continue;
+  const html = read(file);
+  check(html.includes(OFFICIAL_ADDRESS), `${path}: el HTML no muestra la direccion confirmada`);
+  check(html.includes("+58 424 4567154"), `${path}: el HTML no muestra el telefono confirmado`);
+  check(!html.includes("openingHours"), `${path}: el HTML no debe publicar horario de atencion`);
+  check(!html.includes("WholesaleStore") && !html.includes("LocalBusiness"), `${path}: el HTML no debe marcar una tienda`);
+}
+
 // 6. La identidad del JSON-LD sale de PUBLIC_SITE, JAMAS re-tipeada: un dato escrito a mano ahi se
 //    pudre respecto del resto del sitio sin que nada falle. Vale para el contacto (que ya se
 //    vigilaba) y ahora tambien para la descripcion, las grafias alternas y el identificador fiscal,
@@ -446,6 +499,37 @@ if (existsSync(homeHtml)) {
     check(
       points.some((point) => point.telephone === PUBLIC_SITE.organization.telephone),
       "JSON-LD: el telefono de contactPoint no coincide con PUBLIC_SITE",
+    );
+    check(
+      points.some(
+        (point) =>
+          point.contactType === "sales" &&
+          point.areaServed === "VE" &&
+          (point.availableLanguage === "es" ||
+            (Array.isArray(point.availableLanguage) && point.availableLanguage.includes("es"))),
+      ),
+      "JSON-LD: contactPoint debe ser ventas, area VE e idioma es",
+    );
+    const address = identity.address ?? {};
+    check(address["@type"] === "PostalAddress", "JSON-LD: la direccion no es PostalAddress");
+    check(
+      address.streetAddress ===
+        "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18",
+      "JSON-LD: streetAddress no coincide con la direccion confirmada",
+    );
+    check(address.addressLocality === "Valencia", "JSON-LD: addressLocality debe ser Valencia");
+    check(address.addressRegion === "Carabobo", "JSON-LD: addressRegion debe ser Carabobo");
+    check(address.addressCountry === "VE", "JSON-LD: addressCountry debe ser VE");
+    check(identity.legalName === "Acom Trading, C.A.", "JSON-LD: legalName no es la razon social confirmada");
+    check(identity.telephone === "+58 424 4567154", "JSON-LD: telephone no es el numero confirmado");
+    check(identity.url === `${SITE_ORIGIN}/`, "JSON-LD: url de la organizacion incorrecta");
+    check(
+      identity.logo === `${SITE_ORIGIN}/images/logo-rojo-8.png`,
+      "JSON-LD: logo de la organizacion incorrecto",
+    );
+    check(
+      Array.isArray(identity.sameAs) && identity.sameAs.length > 0,
+      "JSON-LD: sameAs debe listar las redes ya enlazadas en el sitio",
     );
     check(
       identity.description === PUBLIC_SITE.organization.description,

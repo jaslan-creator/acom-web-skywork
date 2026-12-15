@@ -107,7 +107,9 @@ const whenToUseEnglish = [
   "",
   `- Contact page: ${PUBLIC_SITE.contact.page}`,
   `- Email: ${PUBLIC_SITE.contact.email}`,
+  `- Phone: ${PUBLIC_SITE.organization.telephone}`,
   `- WhatsApp: ${PUBLIC_SITE.contact.whatsapp}`,
+  `- Address: ${PUBLIC_SITE.organization.address}`,
   "",
   `Full agent instructions: ${agentInstructionsUrl}`,
 ].join("\n");
@@ -149,7 +151,9 @@ const whenToUse = [
   "",
   `- Página de contacto: ${PUBLIC_SITE.contact.page}`,
   `- Correo: ${PUBLIC_SITE.contact.email}`,
+  `- Teléfono: ${PUBLIC_SITE.organization.telephone}`,
   `- WhatsApp: ${PUBLIC_SITE.contact.whatsapp}`,
+  `- Dirección: ${PUBLIC_SITE.organization.address}`,
 ].join("\n");
 
 writePublic(
@@ -216,7 +220,9 @@ writePublic(
     "",
     `- Contact page: ${PUBLIC_SITE.contact.page}`,
     `- Email: ${PUBLIC_SITE.contact.email}`,
+    `- Phone: ${PUBLIC_SITE.organization.telephone}`,
     `- WhatsApp: ${PUBLIC_SITE.contact.whatsapp}`,
+    `- Address: ${PUBLIC_SITE.organization.address}`,
     "",
     "## Machine-readable representations",
     "",
@@ -263,7 +269,9 @@ writePublic(
     "",
     `- Página de contacto: ${PUBLIC_SITE.contact.page}`,
     `- Correo: ${PUBLIC_SITE.contact.email}`,
+    `- Teléfono: ${PUBLIC_SITE.organization.telephone}`,
     `- WhatsApp: ${PUBLIC_SITE.contact.whatsapp}`,
+    `- Dirección: ${PUBLIC_SITE.organization.address}`,
   ].join("\n"),
 );
 
