@@ -26,6 +26,11 @@
         s.parentNode.insertBefore(t, s)
       }(window, document, 'script',
         'https://connect.facebook.net/en_US/fbevents.js');
+      // El pixel, si no, manda otro PageView en cada pushState con un eventID propio
+      // (ob3_plugin-set_…) y descarta el track manual. El de la ruta lo manda Layout,
+      // con el mismo id que /api/meta-event. Estas dos líneas van antes de init.
+      fbq.disablePushState = true;
+      fbq.allowDuplicatePageViews = true;
       fbq('init', '1274191492980071');
       // El mismo event_id viaja al pixel y a /api/meta-event. Meta cuenta una sola visita.
       var eventId = crypto.randomUUID();

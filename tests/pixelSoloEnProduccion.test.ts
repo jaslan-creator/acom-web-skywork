@@ -60,6 +60,17 @@ test("en producción el pixel carga, se inicializa y registra la visita", () => 
     const { fbq, inserted, calls, beacons } = runOn(host);
     assert.ok(fbq, `${host}: fbq tiene que existir`);
     assert.deepEqual(inserted, ["https://connect.facebook.net/en_US/fbevents.js"], host);
+    assert.equal(calls.length, 2, `${host}: la carga manda un solo PageView`);
+    assert.equal(
+      (fbq as { disablePushState?: boolean }).disablePushState,
+      true,
+      `${host}: el PageView automático del historial tiene que estar apagado`,
+    );
+    assert.equal(
+      (fbq as { allowDuplicatePageViews?: boolean }).allowDuplicatePageViews,
+      true,
+      `${host}: sin esto el pixel se traga el PageView manual de la ruta`,
+    );
     assert.deepEqual(calls[0], ["init", "1274191492980071"], host);
     assert.equal(calls[1][0], "track", host);
     assert.equal(calls[1][1], "PageView", host);
@@ -85,6 +96,15 @@ test("fuera de producción no se descarga el script ni se dispara nada", () => {
     assert.equal(fbq, undefined, `${host}: fbq no puede existir`);
     assert.deepEqual(inserted, [], `${host}: no se puede descargar fbevents.js`);
   }
+});
+
+test("el historial automático se apaga antes de init", () => {
+  const src = pixelScript();
+  const disable = src.indexOf("fbq.disablePushState = true");
+  const allow = src.indexOf("fbq.allowDuplicatePageViews = true");
+  const init = src.indexOf("fbq('init'");
+  assert.ok(disable !== -1 && allow !== -1 && init !== -1);
+  assert.ok(disable < init && allow < init, "las dos banderas tienen que ir antes de init");
 });
 
 test("la lista de hosts del pixel es la misma que acepta la CAPI", () => {
