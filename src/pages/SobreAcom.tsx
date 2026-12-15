@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Building2, ShieldCheck, Target, Users, Truck } from 'lucide-react';
 import { CTAButton } from '@/components/CTAButton';
 import { brands, categoriesProse, coverage } from '@/data/index';
+import { BUSINESS_CONFIG } from '@/lib/index';
 import { PageHero } from '@/components/PageHero';
 import { MEDIA } from '@/assets/media';
 import { fadeInUp, staggerContainer, staggerItem } from '@/lib/motion';
@@ -38,6 +39,9 @@ export default function SobreAcom() {
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
                 Nuestro enfoque es apoyar el crecimiento de librerías, papelerías y distribuidores a través de un portafolio confiable y una operación eficiente.
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                {BUSINESS_CONFIG.LEGAL_NAME} tiene su sede en {BUSINESS_CONFIG.ADDRESS}. Teléfono: {BUSINESS_CONFIG.PHONE_DISPLAY}.
               </p>
               <div className="pt-4">
                 <CTAButton href="/marcas" variant="primary" showIcon={false}>

@@ -40,14 +40,14 @@ export default function Terminos() {
                             <section className="space-y-4">
                                 <h2 className="text-2xl font-bold text-primary">1. Aceptación de los Términos</h2>
                                 <p className="text-muted-foreground leading-relaxed">
-                                    Al acceder y utilizar el sitio web de ACOM Trading C.A., usted acepta estar sujeto a estos Términos y Condiciones de uso. Si no está de acuerdo con alguno de estos términos, le recomendamos no utilizar nuestro sitio.
+                                    Al acceder y utilizar el sitio web de {BUSINESS_CONFIG.LEGAL_NAME}, usted acepta estar sujeto a estos Términos y Condiciones de uso. Si no está de acuerdo con alguno de estos términos, le recomendamos no utilizar nuestro sitio.
                                 </p>
                             </section>
 
                             <section className="space-y-4">
                                 <h2 className="text-2xl font-bold text-primary">2. Servicio de Distribución Mayorista</h2>
                                 <p className="text-muted-foreground leading-relaxed">
-                                    ACOM Trading C.A. es una empresa dedicada a la distribución mayorista de productos {categoriesProse()} en Venezuela. Nuestros servicios están dirigidos exclusivamente a comercios, negocios y empresas que cumplan con los requisitos establecidos.
+                                    {BUSINESS_CONFIG.LEGAL_NAME} es una empresa dedicada a la distribución mayorista de productos {categoriesProse()} en Venezuela. Nuestros servicios están dirigidos exclusivamente a comercios, negocios y empresas que cumplan con los requisitos establecidos.
                                 </p>
                                 <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                                     <li>Pedido mínimo: ${BUSINESS_CONFIG.MIN_ORDER_USD} USD</li>
@@ -94,7 +94,7 @@ export default function Terminos() {
                             <section className="space-y-4">
                                 <h2 className="text-2xl font-bold text-primary">7. Propiedad Intelectual</h2>
                                 <p className="text-muted-foreground leading-relaxed">
-                                    Todo el contenido de este sitio web, incluyendo logos, textos, imágenes y diseños, es propiedad de ACOM Trading C.A. o de sus respectivos propietarios de marca. Queda prohibida su reproducción sin autorización.
+                                    Todo el contenido de este sitio web, incluyendo logos, textos, imágenes y diseños, es propiedad de {BUSINESS_CONFIG.LEGAL_NAME} o de sus respectivos propietarios de marca. Queda prohibida su reproducción sin autorización.
                                 </p>
                             </section>
 
@@ -105,7 +105,7 @@ export default function Terminos() {
                                 </p>
                                 <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                                     <li>Email: {BUSINESS_CONFIG.EMAIL}</li>
-                                    <li>WhatsApp: +{BUSINESS_CONFIG.WHATSAPP_PHONE}</li>
+                                    <li>WhatsApp: {BUSINESS_CONFIG.PHONE_DISPLAY}</li>
                                     <li>Dirección: {BUSINESS_CONFIG.ADDRESS}</li>
                                 </ul>
                             </section>

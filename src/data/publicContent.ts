@@ -226,7 +226,7 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     agentMustContain: "importación y distribución mayorista",
     agentMarkdownPath: "/agent/pages/sobre-acom.md",
     agentSections: [
-      { heading: "Empresa", paragraphs: [`ACOM Trading C.A. se dedica a la importación y distribución mayorista de productos ${categoriesText} en Venezuela.`] },
+      { heading: "Empresa", paragraphs: [`${BUSINESS_CONFIG.LEGAL_NAME} se dedica a la importación y distribución mayorista de productos ${categoriesText} en Venezuela. Sede: ${BUSINESS_CONFIG.ADDRESS}. Teléfono: ${BUSINESS_CONFIG.PHONE_DISPLAY}.`] },
       { heading: "Cobertura", paragraphs: ["Atiende nueve regiones comerciales con despacho nacional."] },
     ],
   },
@@ -260,7 +260,7 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     agentMustContain: BUSINESS_CONFIG.EMAIL,
     agentMarkdownPath: "/agent/pages/contacto.md",
     agentSections: [
-      { heading: "Contacto", paragraphs: [`Correo: ${BUSINESS_CONFIG.EMAIL}. WhatsApp: +${BUSINESS_CONFIG.WHATSAPP_PHONE}.`] },
+      { heading: "Contacto", paragraphs: [`Correo: ${BUSINESS_CONFIG.EMAIL}. Teléfono: ${BUSINESS_CONFIG.PHONE_DISPLAY}.`] },
       { heading: "Dirección", paragraphs: [BUSINESS_CONFIG.ADDRESS] },
       { heading: "Tiempo de respuesta", paragraphs: [BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION] },
     ],
@@ -285,7 +285,7 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     slug: "terminos-y-condiciones",
     breadcrumbName: "Términos y condiciones",
     title: "Términos y condiciones | ACOM Trading",
-    description: "Condiciones de uso, compra mayorista, pagos, facturación, envíos, garantías y propiedad intelectual de ACOM Trading C.A.",
+    description: `Condiciones de uso, compra mayorista, pagos, facturación, envíos, garantías y propiedad intelectual de ${BUSINESS_CONFIG.LEGAL_NAME}.`,
     image: "/images/hero.webp",
     schemaType: "WebPage",
     htmlMustContain: "Términos y Condiciones",
@@ -302,7 +302,7 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     slug: "politica-de-privacidad",
     breadcrumbName: "Política de privacidad",
     title: "Política de privacidad | ACOM Trading",
-    description: "Cómo ACOM Trading C.A. recopila, utiliza, protege y conserva los datos enviados mediante sus canales comerciales.",
+    description: `Cómo ${BUSINESS_CONFIG.LEGAL_NAME} recopila, utiliza, protege y conserva los datos enviados mediante sus canales comerciales.`,
     image: "/images/hero.webp",
     schemaType: "WebPage",
     htmlMustContain: "Política de Privacidad",
@@ -320,7 +320,7 @@ export const PUBLIC_SITE = {
   contentUpdatedAt: CONTENT_UPDATED_AT,
   organization: {
     name: "ACOM Trading",
-    legalName: "ACOM Trading C.A.",
+    legalName: BUSINESS_CONFIG.LEGAL_NAME,
     /**
      * Descripción canónica de la empresa. Fuente ÚNICA: la consumen el nodo Organization del
      * JSON-LD y la línea de resumen de llms.txt, que hasta hoy la tenía escrita a mano en el
@@ -341,8 +341,9 @@ export const PUBLIC_SITE = {
     taxId: "J-502296140",
     url: `${SITE_ORIGIN}/`,
     email: BUSINESS_CONFIG.EMAIL,
-    telephone: `+${BUSINESS_CONFIG.WHATSAPP_PHONE}`,
+    telephone: BUSINESS_CONFIG.PHONE_DISPLAY,
     address: BUSINESS_CONFIG.ADDRESS,
+    postalAddress: BUSINESS_CONFIG.POSTAL_ADDRESS,
     country: BUSINESS_CONFIG.COUNTRY,
     socialMedia: BUSINESS_CONFIG.SOCIAL_MEDIA,
   },

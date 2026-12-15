@@ -81,7 +81,13 @@ export interface Benefit {
  */
 export const BUSINESS_CONFIG = {
   MIN_ORDER_USD: 250,
+  /**
+   * Digits only: `wa.me` rejects spaces. The number people and machines should read is
+   * PHONE_DISPLAY. They are the same line.
+   */
   WHATSAPP_PHONE: "584244567154",
+  PHONE_DISPLAY: "+58 424 4567154",
+  LEGAL_NAME: "Acom Trading, C.A.",
   EMAIL: "ventas@acomve.com",
   /**
    * Customer portal. INVITE-ONLY: an account is created by the customer's sales rep, it is
@@ -89,7 +95,18 @@ export const BUSINESS_CONFIG = {
    * "this moved" page, which is why this link must never be the primary CTA.
    */
   PORTAL_URL: "https://cliente.acomve.com",
-  ADDRESS: "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II). Local 18. Valencia. Venezuela",
+  /**
+   * Postal parts for JSON-LD. `addressRegion` is the state name without the word "Estado":
+   * the visible line below is the owner's full address, including "Estado Carabobo".
+   * No opening hours: Acom does not serve the public.
+   */
+  POSTAL_ADDRESS: {
+    streetAddress: "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18",
+    addressLocality: "Valencia",
+    addressRegion: "Carabobo",
+    addressCountry: "VE",
+  },
+  ADDRESS: "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18, Valencia, Estado Carabobo, Venezuela",
   RESPONSE_TIME_EXPECTATION: "48 horas hábiles",
   COUNTRY: "Venezuela",
   SOCIAL_MEDIA: {
