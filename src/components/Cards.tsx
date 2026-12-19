@@ -153,7 +153,7 @@ export function CategoryCard({
 }) {
   return (
     <motion.div variants={staggerItem} className="h-full">
-      <Link to={ROUTE_PATHS.MARCAS} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+      <Link to={category.path} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
         <div className="relative">
           {image ? (
             <Image src={image} alt={`Categoría ${category.label}`} ratio="card" />
@@ -170,7 +170,7 @@ export function CategoryCard({
             {category.description}
           </p>
           <span className="mt-4 inline-flex items-center text-sm font-semibold text-primary">
-            Ver marcas
+            Ver categoría
             <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
           </span>
         </div>

@@ -7,6 +7,11 @@ export const ROUTE_PATHS = {
   HOME: "/",
   MARCAS: "/marcas",
   CATALOGO: "/catalogo",
+  ESCOLAR: "/escolar",
+  MANUALIDADES: "/manualidades",
+  OFICINA: "/oficina",
+  HOGAR: "/hogar",
+  TERMOS_Y_CAVAS: "/termos-y-cavas",
   COMO_TRABAJAMOS: "/como-trabajamos",
   SOBRE_ACOM: "/sobre-acom",
   ABRIR_CUENTA: "/abrir-cuenta",
@@ -57,6 +62,8 @@ export interface Category {
    */
   prose: string;
   description: string;
+  /** Public SSR route for this wholesale category. */
+  path: string;
 }
 
 /**
@@ -104,6 +111,7 @@ export const BUSINESS_CONFIG = {
     streetAddress: "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18",
     addressLocality: "Valencia",
     addressRegion: "Carabobo",
+    postalCode: "2006",
     addressCountry: "VE",
   },
   ADDRESS: "Urb. Industrial Castillito, Calle 97, Centro Comercial Valencia (CCCV II), Local 18, Valencia, Estado Carabobo, Venezuela",

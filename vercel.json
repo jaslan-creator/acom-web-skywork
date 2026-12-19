@@ -406,6 +406,116 @@
             }
         },
         {
+            "src": "/escolar",
+            "has": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown.*"
+                }
+            ],
+            "missing": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown *; *q=0(\\.0+)?([,;].*)?"
+                }
+            ],
+            "dest": "/agent/pages/escolar.md",
+            "headers": {
+                "Vary": "Accept",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
+            "src": "/manualidades",
+            "has": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown.*"
+                }
+            ],
+            "missing": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown *; *q=0(\\.0+)?([,;].*)?"
+                }
+            ],
+            "dest": "/agent/pages/manualidades.md",
+            "headers": {
+                "Vary": "Accept",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
+            "src": "/oficina",
+            "has": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown.*"
+                }
+            ],
+            "missing": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown *; *q=0(\\.0+)?([,;].*)?"
+                }
+            ],
+            "dest": "/agent/pages/oficina.md",
+            "headers": {
+                "Vary": "Accept",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
+            "src": "/hogar",
+            "has": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown.*"
+                }
+            ],
+            "missing": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown *; *q=0(\\.0+)?([,;].*)?"
+                }
+            ],
+            "dest": "/agent/pages/hogar.md",
+            "headers": {
+                "Vary": "Accept",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
+            "src": "/termos-y-cavas",
+            "has": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown.*"
+                }
+            ],
+            "missing": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown *; *q=0(\\.0+)?([,;].*)?"
+                }
+            ],
+            "dest": "/agent/pages/termos-y-cavas.md",
+            "headers": {
+                "Vary": "Accept",
+                "X-Content-Type-Options": "nosniff"
+            }
+        },
+        {
             "src": "^/(?!about$|contact$|faq$|linea-credito$|privacidad$|privacy$|terms$)[^.]*[^./]$",
             "has": [
                 {

@@ -109,6 +109,18 @@ for (const route of PUBLIC_ROUTES) {
 
   const graph = graphDocument?.["@graph"];
   check(Array.isArray(graph) && graph.length > 0, `${route.path}: el 2do bloque JSON-LD debe traer @graph`);
+  const needsFaq = route.id === "faq" || route.id.startsWith("catalogo-") || ["escolar", "oficina", "manualidades", "hogar", "termos-cavas"].includes(route.id);
+  if (needsFaq) {
+    const faqNode = route.id === "faq"
+      ? (Array.isArray(graph) ? graph.find((node) => node?.["@type"] === "FAQPage") : null)
+      : (Array.isArray(graph) ? graph.find((node) => node?.["@type"] === "FAQPage") : null);
+    const questions = faqNode?.mainEntity;
+    check(Array.isArray(questions) && questions.length >= 3, `${route.path}: falta FAQPage JSON-LD con preguntas`);
+  }
+  if (route.path !== "/") {
+    const crumbs = Array.isArray(graph) ? graph.find((node) => node?.["@type"] === "BreadcrumbList") : null;
+    check(Boolean(crumbs), `${route.path}: falta BreadcrumbList JSON-LD`);
+  }
   // Y la organizacion NO puede volver a aparecer como nodo propio del grafo: seria una segunda
   // fuente de verdad de la misma entidad, y se separarian sin que nada falle. Va solo por @id.
   for (const node of Array.isArray(graph) ? graph : []) {
@@ -520,6 +532,7 @@ if (existsSync(homeHtml)) {
     check(address.addressLocality === "Valencia", "JSON-LD: addressLocality debe ser Valencia");
     check(address.addressRegion === "Carabobo", "JSON-LD: addressRegion debe ser Carabobo");
     check(address.addressCountry === "VE", "JSON-LD: addressCountry debe ser VE");
+    check(address.postalCode === "2006", "JSON-LD: postalCode debe ser 2006");
     check(identity.legalName === "Acom Trading, C.A.", "JSON-LD: legalName no es la razon social confirmada");
     check(identity.telephone === "+58 424 4567154", "JSON-LD: telephone no es el numero confirmado");
     check(identity.url === `${SITE_ORIGIN}/`, "JSON-LD: url de la organizacion incorrecta");

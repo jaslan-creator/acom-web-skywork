@@ -1,5 +1,8 @@
 import { brands, categories } from "@/data/index";
-import { FAQS, PUBLIC_ROUTES, PUBLIC_SITE, SITE_ORIGIN, type PublicRouteDocument } from "@/data/publicContent";
+import { catalogPageById, categoryPageById } from "@/data/seoContent";
+import { ALL_FAQS, PUBLIC_ROUTES, PUBLIC_SITE, SITE_ORIGIN, type PublicFaq, type PublicRouteDocument } from "@/data/publicContent";
+import type { CatalogId } from "@/lib/index";
+import type { CategoryId } from "@/data/index";
 
 const organizationId = `${SITE_ORIGIN}/#organization`;
 const websiteId = `${SITE_ORIGIN}/#website`;
@@ -61,6 +64,7 @@ function organizationNode() {
         "@type": "OfferCatalog",
         name: category.label,
         description: category.description,
+        url: `${SITE_ORIGIN}${category.path}`,
       })),
     },
   };
@@ -156,22 +160,37 @@ function routeSpecificNodes(route: PublicRouteDocument): object[] {
 
   const catalog = PUBLIC_SITE.catalogs.find((candidate) => candidate.url === `${SITE_ORIGIN}${route.path}`);
   if (catalog) {
-    return [catalogNode(catalog)];
+    const faqs = faqsForRoute(route);
+    return [catalogNode(catalog), ...(faqs.length > 0 ? [faqPageNode(faqs)] : [])];
   }
 
-  if (route.id === "faq") {
-    return [
-      {
-        "@type": "FAQPage",
-        mainEntity: FAQS.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
-        })),
-      },
-    ];
+  const faqs = faqsForRoute(route);
+  if (faqs.length > 0 && route.id !== "faq") {
+    return [faqPageNode(faqs)];
   }
 
+  return [];
+}
+
+function faqPageNode(faqs: readonly PublicFaq[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+function faqsForRoute(route: PublicRouteDocument): readonly PublicFaq[] {
+  if (route.id === "faq") return ALL_FAQS;
+  if (route.id.startsWith("catalogo-")) {
+    return catalogPageById(route.id.slice("catalogo-".length) as CatalogId).faqs;
+  }
+  if (categories.some((category) => category.id === route.id)) {
+    return categoryPageById(route.id as CategoryId).faqs;
+  }
   return [];
 }
 
@@ -194,7 +213,7 @@ export function structuredDataForRoute(route: PublicRouteDocument) {
   // instead of publishing two FAQPage entities for one URL.
   if (route.id === "faq") {
     Object.assign(pageNode, {
-      mainEntity: FAQS.map((faq) => ({
+      mainEntity: ALL_FAQS.map((faq) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
