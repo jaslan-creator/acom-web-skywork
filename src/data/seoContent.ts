@@ -38,15 +38,14 @@ export interface CatalogPageContent {
   description: string;
 }
 
-const minOrder = `$${BUSINESS_CONFIG.MIN_ORDER_USD} USD`;
 const responseTime = BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION;
 const phone = BUSINESS_CONFIG.PHONE_DISPLAY;
 const regions = "las 9 regiones de Venezuela";
 
 const commercialFaqs = (topic: string): PublicFaq[] => [
   {
-    question: `¿Cuál es el pedido mínimo para comprar ${topic} al mayor?`,
-    answer: `El pedido mínimo es de ${minOrder} por compra mayorista. Acom Trading, C.A. vende exclusivamente al mayor a librerías, papelerías, comercios, distribuidores y cadenas. No realiza ventas al detal.`,
+    question: `¿Cómo compro ${topic} al mayor con Acom?`,
+    answer: `Acom Trading, C.A. distribuye ${topic} al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. Abre una cuenta mayorista o escribe por WhatsApp al ${phone}. Un asesor confirma precios y condiciones. La respuesta publicada es de ${responseTime}.`,
   },
   {
     question: `¿Hacen despacho de ${topic} a todo el país?`,
@@ -64,7 +63,7 @@ export const CATEGORY_PAGES: readonly CategoryPageContent[] = [
     path: ROUTE_PATHS.ESCOLAR,
     h1: "Artículos escolares al mayor en Venezuela",
     title: "Artículos escolares al mayor en Venezuela | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye artículos escolares al mayor en Venezuela para librerías, papelerías y cadenas. Bambary, Pelikan y Beifa. Pedido mínimo ${minOrder}.`,
+    description: `Acom Trading, C.A. distribuye artículos escolares al mayor en Venezuela para librerías, papelerías y cadenas. Bambary, Pelikan y Beifa. Envío gratis a las 9 regiones.`,
     image: "/images/category-escolar.webp",
     aeoAnswer:
       "Acom Trading, C.A. distribuye artículos escolares al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
@@ -101,7 +100,7 @@ export const CATEGORY_PAGES: readonly CategoryPageContent[] = [
     path: ROUTE_PATHS.MANUALIDADES,
     h1: "Materiales para manualidades al mayor en Venezuela",
     title: "Materiales para manualidades al mayor en Venezuela | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye materiales para manualidades al mayor en Venezuela. Bambary: papelería, pegamento, cortes y manualidades. Pedido mínimo ${minOrder}.`,
+    description: `Acom Trading, C.A. distribuye materiales para manualidades al mayor en Venezuela. Bambary: papelería, pegamento, cortes y manualidades. Envío gratis a todo el país.`,
     image: "/images/category-manualidades.webp",
     aeoAnswer:
       "Acom Trading, C.A. distribuye materiales para manualidades al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
@@ -136,7 +135,7 @@ export const CATEGORY_PAGES: readonly CategoryPageContent[] = [
     path: ROUTE_PATHS.OFICINA,
     h1: "Artículos de oficina y papelería al mayor en Venezuela",
     title: "Artículos de oficina y papelería al mayor en Venezuela | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye artículos de oficina y papelería al mayor en Venezuela. Pelikan, Beifa y Bambary. Pedido mínimo ${minOrder} y despacho nacional.`,
+    description: `Acom Trading, C.A. distribuye artículos de oficina y papelería al mayor en Venezuela. Pelikan, Beifa y Bambary. Envío gratis a las 9 regiones.`,
     image: "/images/category-oficina.webp",
     aeoAnswer:
       "Acom Trading, C.A. distribuye artículos de oficina y papelería al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
@@ -173,7 +172,7 @@ export const CATEGORY_PAGES: readonly CategoryPageContent[] = [
     path: ROUTE_PATHS.HOGAR,
     h1: "Artículos para el hogar al mayor en Venezuela",
     title: "Artículos para el hogar al mayor en Venezuela | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye artículos para el hogar al mayor en Venezuela. Sanremo: utilidades domésticas de plástico. Pedido mínimo ${minOrder}.`,
+    description: `Acom Trading, C.A. distribuye artículos para el hogar al mayor en Venezuela. Sanremo: utilidades domésticas de plástico. Envío gratis a todo el país.`,
     image: "/images/category-hogar.webp",
     aeoAnswer:
       "Acom Trading, C.A. distribuye artículos para el hogar al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
@@ -208,7 +207,7 @@ export const CATEGORY_PAGES: readonly CategoryPageContent[] = [
     path: ROUTE_PATHS.TERMOS_Y_CAVAS,
     h1: "Termos y cavas al mayor en Venezuela",
     title: "Termos y cavas al mayor en Venezuela | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye termos y cavas al mayor en Venezuela. Momentop: botellas, vasos térmicos, cavas y neveras portátiles. Pedido mínimo ${minOrder}.`,
+    description: `Acom Trading, C.A. distribuye termos y cavas al mayor en Venezuela. Momentop: botellas, vasos térmicos, cavas y neveras portátiles. Envío gratis a las 9 regiones.`,
     image: "/images/category-termos-cavas.webp",
     aeoAnswer:
       "Acom Trading, C.A. distribuye termos y cavas al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
@@ -244,7 +243,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
   {
     id: "bambary",
     title: "Bambary al mayor en Venezuela | Catálogo Bambary | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye Bambary al mayor en Venezuela. Catálogo Bambary General 2026: escolar, manualidades y papelería. Pedido mínimo ${minOrder}.`,
+    description: `Acom Trading, C.A. distribuye Bambary al mayor en Venezuela. Catálogo Bambary General 2026: escolar, manualidades y papelería. Envío gratis a todo el país.`,
     aeoAnswer:
       "Acom Trading, C.A. distribuye Bambary al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
     productLines: [
@@ -262,11 +261,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
       },
       {
         question: "¿Cómo comprar productos Bambary al mayor en Venezuela?",
-        answer: `Abre una cuenta mayorista en ${ROUTE_PATHS.ABRIR_CUENTA} o escribe por WhatsApp al ${phone} con el nombre de tu negocio y tu ciudad. Un asesor envía catálogo y precios. El pedido mínimo es de ${minOrder}.`,
-      },
-      {
-        question: "¿Cuál es el pedido mínimo?",
-        answer: `El pedido mínimo es de ${minOrder} por compra mayorista.`,
+        answer: `Abre una cuenta mayorista en ${ROUTE_PATHS.ABRIR_CUENTA} o escribe por WhatsApp al ${phone} con el nombre de tu negocio y tu ciudad. Un asesor envía catálogo y precios. La respuesta publicada es de ${responseTime}.`,
       },
       {
         question: "¿Hacen envíos de Bambary a todo el país?",
@@ -286,7 +281,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
   {
     id: "pelikan",
     title: "Pelikan al mayor en Venezuela | Catálogo Pelikan | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye Pelikan al mayor en Venezuela. Escritura y oficina: marcadores, resaltadores y bolígrafos. Pedido mínimo ${minOrder}.`,
+    description: `Acom Trading, C.A. distribuye Pelikan al mayor en Venezuela. Escritura y oficina: marcadores, resaltadores y bolígrafos. Envío gratis a las 9 regiones.`,
     aeoAnswer:
       "Acom Trading, C.A. distribuye Pelikan al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
     productLines: [
@@ -304,11 +299,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
       },
       {
         question: "¿Cómo comprar productos Pelikan al mayor?",
-        answer: `Abre una cuenta mayorista o escribe por WhatsApp al ${phone}. El pedido mínimo es de ${minOrder}. Los precios los asigna un asesor.`,
-      },
-      {
-        question: "¿Cuál es el pedido mínimo?",
-        answer: `El pedido mínimo es de ${minOrder} por compra mayorista.`,
+        answer: `Abre una cuenta mayorista o escribe por WhatsApp al ${phone}. Los precios los asigna un asesor. La respuesta publicada es de ${responseTime}.`,
       },
       {
         question: "¿Hacen envíos de Pelikan a todo el país?",
@@ -319,7 +310,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
   {
     id: "sanremo",
     title: "Sanremo al mayor en Venezuela | Catálogo Sanremo | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye Sanremo al mayor en Venezuela. Utilidades domésticas de plástico para el hogar. Pedido mínimo ${minOrder}.`,
+    description: `Acom Trading, C.A. distribuye Sanremo al mayor en Venezuela. Utilidades domésticas de plástico para el hogar. Envío gratis a todo el país.`,
     aeoAnswer:
       "Acom Trading, C.A. distribuye Sanremo al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
     productLines: [
@@ -337,11 +328,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
       },
       {
         question: "¿Cómo comprar productos Sanremo al mayor?",
-        answer: `Abre una cuenta mayorista o escribe por WhatsApp al ${phone}. El pedido mínimo es de ${minOrder}.`,
-      },
-      {
-        question: "¿Cuál es el pedido mínimo?",
-        answer: `El pedido mínimo es de ${minOrder} por compra mayorista.`,
+        answer: `Abre una cuenta mayorista o escribe por WhatsApp al ${phone}. Un asesor confirma precios y condiciones. La respuesta publicada es de ${responseTime}.`,
       },
       {
         question: "¿Hacen envíos de Sanremo a todo el país?",
@@ -352,7 +339,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
   {
     id: "momentop",
     title: "Momentop al mayor en Venezuela | Catálogo Momentop | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye Momentop al mayor en Venezuela. Termos, vasos térmicos, cavas y neveras portátiles. Pedido mínimo ${minOrder}.`,
+    description: `Acom Trading, C.A. distribuye Momentop al mayor en Venezuela. Termos, vasos térmicos, cavas y neveras portátiles. Envío gratis a las 9 regiones.`,
     aeoAnswer:
       "Acom Trading, C.A. distribuye Momentop al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
     productLines: [
@@ -370,11 +357,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
       },
       {
         question: "¿Cómo comprar termos y cavas Momentop al mayor?",
-        answer: `Abre una cuenta mayorista o escribe por WhatsApp al ${phone}. El pedido mínimo es de ${minOrder}.`,
-      },
-      {
-        question: "¿Cuál es el pedido mínimo?",
-        answer: `El pedido mínimo es de ${minOrder} por compra mayorista.`,
+        answer: `Abre una cuenta mayorista o escribe por WhatsApp al ${phone}. Un asesor confirma precios y condiciones. La respuesta publicada es de ${responseTime}.`,
       },
       {
         question: "¿Hacen envíos de Momentop a todo el país?",
@@ -385,7 +368,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
   {
     id: "beifa",
     title: "Beifa al mayor en Venezuela | Catálogo Beifa | ACOM Trading",
-    description: `Acom Trading, C.A. distribuye Beifa al mayor en Venezuela. Bolígrafos, marcadores, útiles de oficina y bolsas de regalo. Pedido mínimo ${minOrder}.`,
+    description: `Acom Trading, C.A. distribuye Beifa al mayor en Venezuela. Bolígrafos, marcadores, útiles de oficina y bolsas de regalo. Envío gratis a todo el país.`,
     aeoAnswer:
       "Acom Trading, C.A. distribuye Beifa al mayor en Venezuela, exclusivamente B2B para librerías, papelerías, comercios, distribuidores y cadenas. No vende al detal.",
     productLines: [
@@ -403,11 +386,7 @@ export const CATALOG_PAGES: readonly CatalogPageContent[] = [
       },
       {
         question: "¿Cómo comprar productos Beifa al mayor?",
-        answer: `Abre una cuenta mayorista o escribe por WhatsApp al ${phone}. El pedido mínimo es de ${minOrder}.`,
-      },
-      {
-        question: "¿Cuál es el pedido mínimo?",
-        answer: `El pedido mínimo es de ${minOrder} por compra mayorista.`,
+        answer: `Abre una cuenta mayorista o escribe por WhatsApp al ${phone}. Un asesor confirma precios y condiciones. La respuesta publicada es de ${responseTime}.`,
       },
       {
         question: "¿Hacen envíos de Beifa a todo el país?",

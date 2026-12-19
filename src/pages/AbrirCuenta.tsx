@@ -37,8 +37,8 @@ const REQUISITOS = [
   },
   {
     icon: PackageCheck,
-    title: `Compra mínima de $${BUSINESS_CONFIG.MIN_ORDER_USD}`,
-    body: "Vendemos exclusivamente al mayor: no hacemos ventas al detal.",
+    title: "Venta exclusiva al mayor",
+    body: "Atendemos comercios y negocios establecidos. No hacemos ventas al detal.",
   },
   {
     icon: Truck,

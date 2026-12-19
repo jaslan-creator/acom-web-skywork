@@ -81,7 +81,7 @@ const Marcas: React.FC = () => {
                 ¿Listo para abastecer tu negocio?
               </h2>
               <p className="text-lg md:text-xl text-primary-foreground/90 mb-10 max-w-2xl">
-                Solicita nuestros catálogos completos con precios mayoristas y condiciones de despacho para tu zona. Pedido mínimo accesible desde $250.
+                Solicita nuestros catálogos completos con precios mayoristas y condiciones de despacho para tu zona. Envío gratis a las 9 regiones de Venezuela.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">

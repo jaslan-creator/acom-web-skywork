@@ -94,10 +94,8 @@ export default function CatalogoVisor({ catalog }: { catalog: Catalog }) {
             ))}
           </ul>
           <p className="mt-6 text-muted-foreground">
-            Pedido mínimo:{" "}
-            <span className="font-mono font-semibold text-foreground">${BUSINESS_CONFIG.MIN_ORDER_USD} USD</span>
-            . Despacho gratis a nivel nacional en las 9 regiones de Venezuela. Respuesta en{" "}
-            {BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.
+            Distribución mayorista B2B en Venezuela. Envío gratis a nivel nacional en las 9 regiones.
+            Respuesta en {BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.
           </p>
           {relatedCategories.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">

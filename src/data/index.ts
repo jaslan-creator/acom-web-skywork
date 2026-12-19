@@ -183,8 +183,8 @@ export const processSteps: ProcessStep[] = [
  */
 export const benefits: Benefit[] = [
   {
-    title: "Pedido mínimo accesible",
-    description: "Abastece tu negocio desde tan solo $250 por pedido."
+    title: "Marcas originales",
+    description: "Bambary, Pelikan, Sanremo, Momentop y Beifa para el canal mayorista."
   },
   {
     title: "Venta exclusiva al mayor",

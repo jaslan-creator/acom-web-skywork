@@ -6,6 +6,7 @@ import {
   UserCheck,
   Package,
   Truck,
+  MapPinned,
   Calendar,
   TrendingUp
 } from "lucide-react";
@@ -24,9 +25,9 @@ const details = [
     icon: <Building2 className="w-6 h-6" />
   },
   {
-    title: "Pedido mínimo: $250",
-    description: "Un umbral accesible para que pequeños y medianos comercios mantengan su stock.",
-    icon: <DollarSign className="w-6 h-6" />
+    title: "Envío gratis a todo el país",
+    description: "Despacho a las 9 regiones de Venezuela, sujeto a coordinación y disponibilidad.",
+    icon: <MapPinned className="w-6 h-6" />
   },
   {
     title: "Atención personalizada",
