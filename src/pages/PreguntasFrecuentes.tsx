@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 
+import { FaqList } from "@/components/FaqList";
 import { FAQS } from "@/data/publicContent";
+import { DISTRIBUTION_FAQS } from "@/data/seoContent";
 import { ROUTE_PATHS } from "@/lib/index";
 
 export default function PreguntasFrecuentes() {
@@ -23,15 +25,21 @@ export default function PreguntasFrecuentes() {
       <section className="py-12 sm:py-16" aria-labelledby="faq-list-title">
         <div className="container mx-auto max-w-4xl px-4">
           <h2 id="faq-list-title" className="sr-only">Respuestas comerciales</h2>
-          <div className="space-y-4">
-            {FAQS.map((faq) => (
-              <details key={faq.question} className="group rounded-xl border border-border bg-card p-5 sm:p-6">
-                <summary className="cursor-pointer list-none pr-8 text-lg font-bold text-foreground marker:hidden">
-                  {faq.question}
-                </summary>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{faq.answer}</p>
-              </details>
-            ))}
+          <FaqList faqs={FAQS} />
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-muted/20 py-12 sm:py-16" aria-labelledby="faq-distribution-title">
+        <div className="container mx-auto max-w-4xl px-4">
+          <h2 id="faq-distribution-title" className="text-2xl font-bold sm:text-3xl">
+            Categorías y marcas al mayor
+          </h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            Preguntas que librerías, papelerías, comercios y distribuidores hacen sobre Bambary y el
+            resto del portafolio mayorista en Venezuela.
+          </p>
+          <div className="mt-6">
+            <FaqList faqs={DISTRIBUTION_FAQS} />
           </div>
         </div>
       </section>

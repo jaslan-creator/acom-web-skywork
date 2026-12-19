@@ -4,6 +4,7 @@ import type { RouteRecord } from "vite-react-ssg";
 import { AppShell } from "@/components/AppShell";
 import { PUBLIC_ROUTES, type PublicRouteId } from "@/data/publicContent";
 import { CATALOGS, type Catalog } from "@/lib/index";
+import type { CategoryId } from "@/data/index";
 
 type RouteModule = { Component: ComponentType };
 type RouteLoader = () => Promise<RouteModule>;
@@ -20,11 +21,23 @@ const catalogLoaders = Object.fromEntries(
   CATALOGS.map((catalog) => [`catalogo-${catalog.id}`, catalogLoader(catalog)]),
 ) as Record<`catalogo-${Catalog["id"]}`, RouteLoader>;
 
+const categoryLoader =
+  (categoryId: CategoryId): RouteLoader =>
+  async () => {
+    const { default: Categoria } = await import("@/pages/Categoria");
+    return { Component: () => <Categoria categoryId={categoryId} /> };
+  };
+
 const pageLoaders: Record<PublicRouteId, RouteLoader> = {
   ...catalogLoaders,
   home: async () => ({ Component: (await import("@/pages/Home")).default }),
   marcas: async () => ({ Component: (await import("@/pages/Marcas")).default }),
   catalogo: async () => ({ Component: (await import("@/pages/Catalogo")).default }),
+  escolar: categoryLoader("escolar"),
+  oficina: categoryLoader("oficina"),
+  manualidades: categoryLoader("manualidades"),
+  hogar: categoryLoader("hogar"),
+  "termos-cavas": categoryLoader("termos-cavas"),
   "como-trabajamos": async () => ({ Component: (await import("@/pages/ComoTrabajamos")).default }),
   "sobre-acom": async () => ({ Component: (await import("@/pages/SobreAcom")).default }),
   "abrir-cuenta": async () => ({ Component: (await import("@/pages/AbrirCuenta")).default }),

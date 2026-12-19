@@ -3,9 +3,12 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CTAButton } from "@/components/CTAButton";
+import { FaqList } from "@/components/FaqList";
 import { Image } from "@/components/Image";
 import { Button } from "@/components/ui/button";
-import { ROUTE_PATHS, catalogPageUrl, type Catalog } from "@/lib/index";
+import { categories } from "@/data/index";
+import { catalogPageById } from "@/data/seoContent";
+import { BUSINESS_CONFIG, ROUTE_PATHS, catalogPageUrl, type Catalog } from "@/lib/index";
 import { fadeInUp, springPresets } from "@/lib/motion";
 
 /**
@@ -52,6 +55,8 @@ export default function CatalogoVisor({ catalog }: { catalog: Catalog }) {
 
   const isFirst = page === 1;
   const isLast = page === catalog.pages;
+  const seo = catalogPageById(catalog.id);
+  const relatedCategories = categories.filter((category) => seo.categoryPaths.includes(category.path));
 
   return (
     <div className="flex w-full flex-col">
@@ -68,7 +73,8 @@ export default function CatalogoVisor({ catalog }: { catalog: Catalog }) {
             <h1 className="mb-4 mt-1 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
               {catalog.title}
             </h1>
-            <p className="text-lg leading-relaxed text-muted-foreground">
+            <p className="text-lg leading-relaxed text-foreground">{seo.aeoAnswer}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               {catalog.pages} páginas con códigos, presentaciones y unidades por bulto.{" "}
               <span className="font-medium text-foreground">
                 Los precios mayoristas te los envía tu asesor
@@ -76,6 +82,43 @@ export default function CatalogoVisor({ catalog }: { catalog: Catalog }) {
               , según el tipo de negocio y el volumen.
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="border-b border-border py-10 sm:py-14">
+        <div className="container mx-auto max-w-3xl px-4">
+          <h2 className="text-2xl font-bold">Líneas publicadas de esta marca</h2>
+          <ul className="mt-4 space-y-3 leading-relaxed text-muted-foreground">
+            {seo.productLines.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <p className="mt-6 text-muted-foreground">
+            Pedido mínimo:{" "}
+            <span className="font-mono font-semibold text-foreground">${BUSINESS_CONFIG.MIN_ORDER_USD} USD</span>
+            . Despacho gratis a nivel nacional en las 9 regiones de Venezuela. Respuesta en{" "}
+            {BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.
+          </p>
+          {relatedCategories.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+              {relatedCategories.map((category) => (
+                <li key={category.id}>
+                  <Link to={category.path} className="font-semibold text-primary hover:underline">
+                    {category.label} al mayor
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <CTAButton href={ROUTE_PATHS.ABRIR_CUENTA} icon={null}>
+              Abrir cuenta
+            </CTAButton>
+            <CTAButton showIcon>WhatsApp {BUSINESS_CONFIG.PHONE_DISPLAY}</CTAButton>
+            <CTAButton href={ROUTE_PATHS.CONTACTO} variant="secondary" icon={null}>
+              Contacto
+            </CTAButton>
+          </div>
         </div>
       </section>
 
@@ -150,6 +193,17 @@ export default function CatalogoVisor({ catalog }: { catalog: Catalog }) {
                 .
               </p>
             )}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-muted/30 py-12 sm:py-16" aria-labelledby="catalogo-faq-title">
+        <div className="container mx-auto max-w-3xl px-4">
+          <h2 id="catalogo-faq-title" className="text-2xl font-bold sm:text-3xl">
+            Preguntas frecuentes
+          </h2>
+          <div className="mt-6">
+            <FaqList faqs={seo.faqs} />
           </div>
         </div>
       </section>

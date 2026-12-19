@@ -84,31 +84,36 @@ export const categories = [
     id: "escolar",
     label: "Escolar",
     prose: "escolares",
-    description: "Cuadernos, lápices y útiles de alta rotación para la temporada escolar."
+    description: "Cuadernos, lápices y útiles de alta rotación para la temporada escolar.",
+    path: ROUTE_PATHS.ESCOLAR,
   },
   {
     id: "oficina",
     label: "Oficina",
     prose: "de oficina",
-    description: "Escritura, organización y suministros para abastecer al canal corporativo."
+    description: "Escritura, organización y suministros para abastecer al canal corporativo.",
+    path: ROUTE_PATHS.OFICINA,
   },
   {
     id: "manualidades",
     label: "Manualidades",
     prose: "manualidades",
-    description: "Pinturas, marcadores y materiales creativos con gran salida en aula y hogar."
+    description: "Pinturas, marcadores y materiales creativos con gran salida en aula y hogar.",
+    path: ROUTE_PATHS.MANUALIDADES,
   },
   {
     id: "hogar",
     label: "Hogar",
     prose: "hogar",
-    description: "Productos funcionales de uso diario que amplían tu ticket promedio."
+    description: "Productos funcionales de uso diario que amplían tu ticket promedio.",
+    path: ROUTE_PATHS.HOGAR,
   },
   {
     id: "termos-cavas",
     label: "Termos y Cavas",
     prose: "termos y cavas",
-    description: "Botellas y vasos térmicos, cavas y neveras portátiles que se venden todo el año."
+    description: "Botellas y vasos térmicos, cavas y neveras portátiles que se venden todo el año.",
+    path: ROUTE_PATHS.TERMOS_Y_CAVAS,
   }
 ] as const satisfies readonly Category[];
 

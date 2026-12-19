@@ -1,8 +1,9 @@
-import { brands, categories, categoriesProse, coverage } from "./index.ts";
+import { brands, categories, categoriesProse, coverage, type CategoryId } from "./index.ts";
+import { CATALOG_PAGES, CATEGORY_PAGES, DISTRIBUTION_FAQS } from "./seoContent.ts";
 import { BUSINESS_CONFIG, CATALOGS, CATALOG_TOTAL_PAGES, ROUTE_PATHS, catalogPath, type CatalogId } from "../lib/index.ts";
 
 export const SITE_ORIGIN = "https://www.acomve.com";
-export const CONTENT_UPDATED_AT = "2026-11-01";
+export const CONTENT_UPDATED_AT = "2026-12-19";
 
 /**
  * Fecha publicada de la política de privacidad.
@@ -19,6 +20,7 @@ export type PublicRouteId =
   | "marcas"
   | "catalogo"
   | `catalogo-${CatalogId}`
+  | CategoryId
   | "como-trabajamos"
   | "sobre-acom"
   | "abrir-cuenta"
@@ -57,6 +59,7 @@ export interface PublicRouteDocument {
 export interface PublicFaq {
   question: string;
   answer: string;
+  links?: readonly { href: string; label: string }[];
 }
 
 const categoriesText = categoriesProse();
@@ -115,6 +118,8 @@ export const FAQS: readonly PublicFaq[] = [
     answer: `La expectativa publicada de respuesta es de ${BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.`,
   },
 ] as const;
+
+export const ALL_FAQS: readonly PublicFaq[] = [...FAQS, ...DISTRIBUTION_FAQS];
 
 const commercialSummary = `Venta exclusiva al mayor, pedido mínimo de $${BUSINESS_CONFIG.MIN_ORDER_USD} USD y despacho nacional.`;
 
@@ -177,22 +182,51 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
       { heading: "Contenido", paragraphs: ["Incluyen códigos, descripciones, presentaciones y unidades por bulto. No incluyen precios."] },
     ],
   },
-  ...CATALOGS.map(
-    (catalog): PublicRouteDocument => ({
+  ...CATALOGS.map((catalog): PublicRouteDocument => {
+    const seo = CATALOG_PAGES.find((page) => page.id === catalog.id);
+    if (!seo) throw new Error(`Falta contenido SEO para ${catalog.id}`);
+    return {
       id: `catalogo-${catalog.id}`,
       path: catalogPath(catalog),
       slug: `catalogo-${catalog.id}`,
       breadcrumbName: catalog.title,
-      title: `${catalog.title} | ACOM Trading`,
-      description: `Consulta gratis el ${catalog.title}: ${catalog.pages} páginas con códigos, presentaciones y unidades por bulto. Precios por asesor.`,
+      title: seo.title,
+      description: seo.description,
       image: "/images/category-escolar.webp",
       schemaType: "CollectionPage",
-      htmlMustContain: catalog.title,
-      agentMustContain: `${catalog.pages} páginas`,
+      htmlMustContain: seo.htmlMustContain,
+      agentMustContain: seo.aeoAnswer,
       agentMarkdownPath: `/agent/pages/catalogo-${catalog.id}.md`,
       agentSections: [
+        { heading: "Distribución mayorista", paragraphs: [seo.aeoAnswer, ...seo.productLines] },
         { heading: "Catálogo", paragraphs: [`${catalog.title}, ${catalog.pages} páginas, acceso público y sin registro.`] },
         { heading: "Contenido", paragraphs: ["Incluye códigos, descripciones, presentaciones y unidades por bulto. No incluye precios."] },
+        ...seo.faqs.map((faq) => ({ heading: faq.question, paragraphs: [faq.answer] })),
+      ],
+    };
+  }),
+  ...CATEGORY_PAGES.map(
+    (page): PublicRouteDocument => ({
+      id: page.id,
+      path: page.path,
+      slug: page.path.slice(1),
+      breadcrumbName: page.h1,
+      title: page.title,
+      description: page.description,
+      image: page.image,
+      schemaType: "CollectionPage",
+      htmlMustContain: page.htmlMustContain,
+      agentMustContain: page.aeoAnswer,
+      agentMarkdownPath: `/agent/pages/${page.path.slice(1)}.md`,
+      agentSections: [
+        { heading: "Distribución mayorista", paragraphs: [page.aeoAnswer, ...page.productLines] },
+        {
+          heading: "Condiciones comerciales",
+          paragraphs: [
+            `Pedido mínimo: $${BUSINESS_CONFIG.MIN_ORDER_USD} USD. Despacho gratis a nivel nacional en las 9 regiones de Venezuela. Respuesta en ${BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.`,
+          ],
+        },
+        ...page.faqs.map((faq) => ({ heading: faq.question, paragraphs: [faq.answer] })),
       ],
     }),
   ),
@@ -271,13 +305,13 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     slug: "preguntas-frecuentes",
     breadcrumbName: "Preguntas frecuentes",
     title: "Preguntas frecuentes mayoristas | ACOM Trading",
-    description: "Respuestas sobre pedido mínimo, marcas, catálogos, precios, cobertura, apertura de cuenta y crédito mayorista con ACOM Trading.",
+    description: "Respuestas sobre pedido mínimo, marcas, catálogos, precios, cobertura, apertura de cuenta, Bambary y categorías mayoristas con ACOM Trading.",
     image: "/images/hero.webp",
     schemaType: "FAQPage",
     htmlMustContain: "Preguntas frecuentes sobre comprar al mayor",
-    agentMustContain: FAQS[0].question,
+    agentMustContain: "¿Quién distribuye Bambary en Venezuela?",
     agentMarkdownPath: "/agent/pages/preguntas-frecuentes.md",
-    agentSections: FAQS.map((faq) => ({ heading: faq.question, paragraphs: [faq.answer] })),
+    agentSections: ALL_FAQS.map((faq) => ({ heading: faq.question, paragraphs: [faq.answer] })),
   },
   {
     id: "terminos",
