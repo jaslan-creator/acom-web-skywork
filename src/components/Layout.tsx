@@ -255,7 +255,7 @@ export function Layout({ children }: LayoutProps) {
               </p>
               <div className="flex items-center gap-4">
                 <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest">
-                  Pedido Mínimo: ${BUSINESS_CONFIG.MIN_ORDER_USD}
+                  Venta mayorista B2B
                 </span>
               </div>
               <div className="flex items-center gap-4 mt-4">

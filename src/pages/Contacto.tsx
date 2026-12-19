@@ -169,7 +169,7 @@ export default function Contacto() {
                 </div>
               </div>
 
-              {/* Pedido Mínimo Card */}
+              {/* Condiciones mayoristas */}
               <div className="bg-card border border-primary/20 p-5 sm:p-8 rounded-2xl shadow-sm">
                 <h4 className="font-mono text-sm uppercase tracking-widest text-primary font-bold mb-4">
                   Condiciones Mayoristas
@@ -177,7 +177,7 @@ export default function Contacto() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary" />
-                    <p className="text-foreground font-medium">Pedido mínimo: <span className="font-mono text-lg font-bold">${BUSINESS_CONFIG.MIN_ORDER_USD} USD</span></p>
+                    <p className="text-foreground font-medium">Envío gratis a todo el país</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary" />

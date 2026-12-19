@@ -21,7 +21,7 @@ export default function Terminos() {
                             Términos y Condiciones
                         </h1>
                         <p className="text-muted-foreground">
-                            Última actualización: Febrero 2026
+                            Última actualización: Diciembre 2026
                         </p>
                     </motion.div>
                 </div>
@@ -50,8 +50,8 @@ export default function Terminos() {
                                     {BUSINESS_CONFIG.LEGAL_NAME} es una empresa dedicada a la distribución mayorista de productos {categoriesProse()} en Venezuela. Nuestros servicios están dirigidos exclusivamente a comercios, negocios y empresas que cumplan con los requisitos establecidos.
                                 </p>
                                 <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                                    <li>Pedido mínimo: ${BUSINESS_CONFIG.MIN_ORDER_USD} USD</li>
-                                    <li>Venta exclusiva al mayor</li>
+                                    <li>Venta exclusiva al mayor a comercios y negocios establecidos</li>
+                                    <li>Las condiciones comerciales se confirman con el asesor al abrir la cuenta</li>
                                     <li>Los precios están sujetos a cambios sin previo aviso</li>
                                     <li>Disponibilidad sujeta a inventario existente</li>
                                 </ul>
@@ -66,7 +66,7 @@ export default function Terminos() {
                                     <li>Completar el formulario de registro como cliente mayorista</li>
                                     <li>Proporcionar documentación comercial válida</li>
                                     <li>Aceptar las condiciones de pago establecidas</li>
-                                    <li>Cumplir con el pedido mínimo requerido</li>
+                                    <li>Cumplir con las condiciones comerciales confirmadas por el asesor</li>
                                 </ul>
                             </section>
 

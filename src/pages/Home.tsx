@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import {
-  DollarSign,
+  BadgeCheck,
   Briefcase,
   Star,
   UserCheck,
@@ -47,7 +47,7 @@ const PORTAL_FEATURES = [
 ];
 
 const BENEFIT_ICONS = [
-  <DollarSign className="w-6 h-6 text-primary" />,
+  <BadgeCheck className="w-6 h-6 text-primary" />,
   <Briefcase className="w-6 h-6 text-primary" />,
   <Star className="w-6 h-6 text-primary" />,
   <UserCheck className="w-6 h-6 text-primary" />,
@@ -138,11 +138,8 @@ export default function Home() {
                 hasHero ? "text-background/85" : "text-muted-foreground"
               )}
             >
-              Productos {categoriesProse()} para mayoristas y comercios, desde{" "}
-              <span className={cn("font-mono font-semibold", hasHero ? "text-background" : "text-foreground")}>
-                $250 por pedido
-              </span>
-              , con marcas exclusivas y despacho confiable a nivel nacional.
+              Productos {categoriesProse()} para mayoristas y comercios, con marcas originales
+              y envío gratis a todo el país.
             </p>
             <div className="flex flex-wrap gap-4">
               <CTAButton variant="primary" showIcon>

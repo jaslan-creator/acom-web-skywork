@@ -73,10 +73,6 @@ export const FAQS: readonly PublicFaq[] = [
       "ACOM Trading vende exclusivamente al mayor a librerías, papelerías, distribuidores, cadenas y otros comercios establecidos en Venezuela. No realiza ventas al detal.",
   },
   {
-    question: "¿Cuál es el pedido mínimo?",
-    answer: `El pedido mínimo es de $${BUSINESS_CONFIG.MIN_ORDER_USD} USD por compra mayorista.`,
-  },
-  {
     question: "¿Qué categorías distribuye ACOM?",
     answer: `ACOM distribuye productos ${categoriesText}.`,
   },
@@ -96,7 +92,7 @@ export const FAQS: readonly PublicFaq[] = [
   {
     question: "¿ACOM realiza despachos nacionales?",
     answer:
-      "Sí. ACOM publica despachos gratis a nivel nacional y coordina cada entrega con aliados logísticos según la ubicación y disponibilidad.",
+      "Sí. ACOM publica envío gratis a nivel nacional en las 9 regiones de Venezuela y coordina cada entrega con aliados logísticos según la ubicación y disponibilidad.",
   },
   {
     question: "¿Cómo abro una cuenta mayorista?",
@@ -117,11 +113,15 @@ export const FAQS: readonly PublicFaq[] = [
     question: "¿Cuánto tarda ACOM en responder?",
     answer: `La expectativa publicada de respuesta es de ${BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.`,
   },
+  {
+    question: "¿Cómo funcionan las condiciones de pedido al mayor?",
+    answer: `ACOM trabaja en distribución mayorista B2B para comercios y negocios establecidos. Las condiciones comerciales, incluida la referencia de pedido mínimo de $${BUSINESS_CONFIG.MIN_ORDER_USD} USD, se confirman con el asesor al abrir la cuenta.`,
+  },
 ] as const;
 
 export const ALL_FAQS: readonly PublicFaq[] = [...FAQS, ...DISTRIBUTION_FAQS];
 
-const commercialSummary = `Venta exclusiva al mayor, pedido mínimo de $${BUSINESS_CONFIG.MIN_ORDER_USD} USD y despacho nacional.`;
+const commercialSummary = `Venta exclusiva al mayor B2B, envío gratis a las 9 regiones de Venezuela y respuesta en ${BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.`;
 
 export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
   {
@@ -130,15 +130,15 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     slug: "inicio",
     breadcrumbName: "Inicio",
     title: "ACOM Trading | Distribuidora mayorista en Venezuela",
-    description: `Distribuidora mayorista en Venezuela de productos ${categoriesText}. ${brandsText}. Pedido mínimo de $${BUSINESS_CONFIG.MIN_ORDER_USD} USD.`,
+    description: `Distribuidora mayorista B2B en Venezuela de productos ${categoriesText}. ${brandsText}. Envío gratis a las 9 regiones y respuesta en ${BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.`,
     image: "/images/hero.webp",
     schemaType: "WebPage",
     htmlMustContain: "Importamos y distribuimos marcas líderes",
-    agentMustContain: `Pedido mínimo: $${BUSINESS_CONFIG.MIN_ORDER_USD} USD`,
+    agentMustContain: "envío gratis a las 9 regiones",
     agentMarkdownPath: "/agent/pages/inicio.md",
     agentSections: [
       { heading: "Qué hace ACOM", paragraphs: [`Importa y distribuye productos ${categoriesText} para comercios y mayoristas en Venezuela.`] },
-      { heading: "Condiciones esenciales", paragraphs: [`Pedido mínimo: $${BUSINESS_CONFIG.MIN_ORDER_USD} USD. ${commercialSummary}`] },
+      { heading: "Condiciones esenciales", paragraphs: [commercialSummary] },
       { heading: "Marcas", paragraphs: [brandsText] },
     ],
   },
@@ -223,7 +223,7 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
         {
           heading: "Condiciones comerciales",
           paragraphs: [
-            `Pedido mínimo: $${BUSINESS_CONFIG.MIN_ORDER_USD} USD. Despacho gratis a nivel nacional en las 9 regiones de Venezuela. Respuesta en ${BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.`,
+            `Distribución mayorista B2B en Venezuela. Envío gratis a nivel nacional en las 9 regiones. Respuesta en ${BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.`,
           ],
         },
         ...page.faqs.map((faq) => ({ heading: faq.question, paragraphs: [faq.answer] })),
@@ -236,7 +236,7 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     slug: "como-trabajamos",
     breadcrumbName: "Cómo trabajamos",
     title: "Cómo comprar al mayor con ACOM Trading",
-    description: `Conoce el proceso mayorista de ACOM: contacto, evaluación del negocio, catálogo y precios, pedido y despacho nacional desde $${BUSINESS_CONFIG.MIN_ORDER_USD}.`,
+    description: `Conoce el proceso mayorista de ACOM: contacto, evaluación del negocio, catálogo y precios, pedido y envío gratis a las 9 regiones de Venezuela.`,
     image: "/images/como-trabajamos.webp",
     schemaType: "WebPage",
     htmlMustContain: "Un proceso mayorista claro y eficiente",
@@ -270,14 +270,14 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     slug: "abrir-cuenta",
     breadcrumbName: "Abrir cuenta",
     title: "Abrir cuenta mayorista | ACOM Trading",
-    description: `Solicita una cuenta mayorista de ACOM para tu comercio. Pedido mínimo de $${BUSINESS_CONFIG.MIN_ORDER_USD} USD y respuesta estimada en ${BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.`,
+    description: `Solicita una cuenta mayorista de ACOM para tu comercio. Distribución B2B, envío gratis a todo el país y respuesta estimada en ${BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.`,
     image: "/images/hero.webp",
     schemaType: "WebPage",
     htmlMustContain: "Abre tu cuenta con Acom",
     agentMustContain: "RIF y registro mercantil",
     agentMarkdownPath: "/agent/pages/abrir-cuenta.md",
     agentSections: [
-      { heading: "Requisitos", paragraphs: [`Negocio establecido, compra mínima de $${BUSINESS_CONFIG.MIN_ORDER_USD} USD y documentación comercial vigente. El RIF y registro mercantil se solicitan durante la apertura, no en el formulario inicial.`] },
+      { heading: "Requisitos", paragraphs: [`Negocio establecido y documentación comercial vigente. El RIF y registro mercantil se solicitan durante la apertura, no en el formulario inicial. Un asesor confirma las condiciones comerciales al abrir la cuenta.`] },
       { heading: "Acción humana", paragraphs: [`Formulario: ${SITE_ORIGIN}${ROUTE_PATHS.ABRIR_CUENTA}. WhatsApp: https://wa.me/${BUSINESS_CONFIG.WHATSAPP_PHONE}.`] },
     ],
   },
@@ -305,7 +305,7 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     slug: "preguntas-frecuentes",
     breadcrumbName: "Preguntas frecuentes",
     title: "Preguntas frecuentes mayoristas | ACOM Trading",
-    description: "Respuestas sobre pedido mínimo, marcas, catálogos, precios, cobertura, apertura de cuenta, Bambary y categorías mayoristas con ACOM Trading.",
+    description: "Respuestas sobre marcas, catálogos, precios, cobertura, apertura de cuenta, Bambary y categorías mayoristas con ACOM Trading.",
     image: "/images/hero.webp",
     schemaType: "FAQPage",
     htmlMustContain: "Preguntas frecuentes sobre comprar al mayor",
@@ -327,7 +327,7 @@ export const PUBLIC_ROUTES: readonly PublicRouteDocument[] = [
     agentMarkdownPath: "/agent/pages/terminos-y-condiciones.md",
     agentSections: [
       { heading: "Alcance", paragraphs: ["El servicio se dirige a comercios y empresas que cumplan los requisitos de ACOM."] },
-      { heading: "Compra", paragraphs: [`La venta es exclusivamente mayorista y el pedido mínimo es de $${BUSINESS_CONFIG.MIN_ORDER_USD} USD.`] },
+      { heading: "Compra", paragraphs: ["La venta es exclusivamente mayorista a comercios y negocios establecidos. Las condiciones comerciales se confirman con el asesor al abrir la cuenta."] },
     ],
   },
   {

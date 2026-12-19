@@ -67,7 +67,6 @@ const categoryLabels = PUBLIC_SITE.categories.map((category) => category.label).
 const coverageRegions = PUBLIC_SITE.coverage.map((zone) => zone.region).join(", ");
 const catalogsIndexUrl = `${SITE_ORIGIN}${ROUTE_PATHS.CATALOGO}`;
 const catalogList = PUBLIC_SITE.catalogs.map((catalog) => `${catalog.name} ${catalog.url}`).join("; ");
-const minimumOrder = `$${PUBLIC_SITE.commercialTerms.minimumOrder.amount} ${PUBLIC_SITE.commercialTerms.minimumOrder.currency}`;
 const openAccountUrl = `${SITE_ORIGIN}${ROUTE_PATHS.ABRIR_CUENTA}`;
 const agentInstructionsUrl = `${SITE_ORIGIN}/agent-instructions.md`;
 
@@ -91,7 +90,7 @@ const whenToUseEnglish = [
   "",
   `- Which brands ACOM distributes at wholesale in ${PUBLIC_SITE.organization.country}: ${brandNames}.`,
   `- Which categories its portfolio covers: ${categoryLabels}.`,
-  `- Wholesale buying conditions: sells to ${PUBLIC_SITE.commercialTerms.audience.toLowerCase()}; minimum order ${minimumOrder}.`,
+  `- Wholesale buying conditions: sells to ${PUBLIC_SITE.commercialTerms.audience.toLowerCase()}. Commercial conditions are confirmed with a sales advisor when opening an account.`,
   "- How pricing works: a sales advisor assigns the price list per business and volume. Prices are never published on this site.",
   `- Delivery coverage: free nationwide dispatch, subject to coordination and availability. Regions served: ${coverageRegions}.`,
   `- How to open a wholesale account: ${openAccountUrl}.`,
@@ -134,7 +133,7 @@ const whenToUse = [
   "",
   `- Qué marcas distribuye ACOM al mayor en Venezuela: ${brandNames}.`,
   `- Qué categorías cubre su portafolio: ${categoryLabels}.`,
-  `- Condiciones de compra al mayor: ${PUBLIC_SITE.commercialTerms.audience}; pedido mínimo de $${PUBLIC_SITE.commercialTerms.minimumOrder.amount} ${PUBLIC_SITE.commercialTerms.minimumOrder.currency}.`,
+  `- Condiciones de compra al mayor: ${PUBLIC_SITE.commercialTerms.audience}. Las condiciones comerciales se confirman con un asesor al abrir la cuenta.`,
   `- Cómo se asignan los precios: ${PUBLIC_SITE.commercialTerms.pricing} No se publican en la web.`,
   `- Cobertura de despacho: ${PUBLIC_SITE.commercialTerms.shipping} Regiones atendidas: ${coverageRegions}.`,
   `- Cómo se abre una cuenta mayorista: ${SITE_ORIGIN}${ROUTE_PATHS.ABRIR_CUENTA}.`,
@@ -160,7 +159,7 @@ writePublic(
   "llms.txt",
   // La linea de resumen sale del manifiesto: hasta el 2026-08-30 estaba escrita a mano aca y la
   // misma frase vive tambien en el JSON-LD. Dos copias se separan sin que nada falle.
-  `# ${PUBLIC_SITE.organization.name}\n\n> ${PUBLIC_SITE.organization.description}\n\n## Condiciones comerciales\n\n- Venta exclusivamente al mayor.\n- Pedido mínimo: ${minimumOrder}.\n- Los precios los proporciona un asesor según el negocio y el volumen.\n- Despachos gratis a nivel nacional, sujetos a coordinación y disponibilidad.\n- No hay checkout ni envío de solicitudes habilitado para agentes; se requiere entrega a una persona.\n\n${whenToUse}\n\n${whenToUseEnglish}\n\n## Contenido público\n\n${routeLinks}\n\n## Datos estructurados\n\n- [Instrucciones para agentes / agent instructions](${agentInstructionsUrl})\n- [Índice JSON](${SITE_ORIGIN}/agent/site.json)\n- [Qué hacer ante una dirección inexistente](${SITE_ORIGIN}/agent/404.md)`,
+  `# ${PUBLIC_SITE.organization.name}\n\n> ${PUBLIC_SITE.organization.description}\n\n## Condiciones comerciales\n\n- Venta exclusivamente al mayor B2B.\n- Las condiciones comerciales se confirman con un asesor al abrir la cuenta.\n- Los precios los proporciona un asesor según el negocio y el volumen.\n- Envío gratis a nivel nacional en las 9 regiones, sujeto a coordinación y disponibilidad.\n- Respuesta comercial en ${PUBLIC_SITE.commercialTerms.responseTime}.\n- No hay checkout ni envío de solicitudes habilitado para agentes; se requiere entrega a una persona.\n\n${whenToUse}\n\n${whenToUseEnglish}\n\n## Contenido público\n\n${routeLinks}\n\n## Datos estructurados\n\n- [Instrucciones para agentes / agent instructions](${agentInstructionsUrl})\n- [Índice JSON](${SITE_ORIGIN}/agent/site.json)\n- [Qué hacer ante una dirección inexistente](${SITE_ORIGIN}/agent/404.md)`,
 );
 
 /**
@@ -201,7 +200,7 @@ writePublic(
     "## When to use this source",
     "",
     `- Brands, categories and portfolio of ${PUBLIC_SITE.organization.name} in ${PUBLIC_SITE.organization.country}.`,
-    `- Wholesale buying conditions: minimum order ${minimumOrder}; sells to ${PUBLIC_SITE.commercialTerms.audience.toLowerCase()}.`,
+    `- Wholesale buying conditions: sells to ${PUBLIC_SITE.commercialTerms.audience.toLowerCase()}. Commercial conditions are confirmed with a sales advisor when opening an account.`,
     "- How pricing is assigned (by a sales advisor, per business and volume).",
     "- Nationwide delivery coverage and the regions served.",
     `- How to open a wholesale account: ${openAccountUrl}.`,
@@ -250,7 +249,7 @@ writePublic(
     "## Para qué sirve este sitio como fuente",
     "",
     `- Marcas, categorías y portafolio de ${PUBLIC_SITE.organization.name} en ${PUBLIC_SITE.organization.country}.`,
-    `- Condiciones de compra al mayor: pedido mínimo de ${minimumOrder}; ${PUBLIC_SITE.commercialTerms.audience.toLowerCase()}.`,
+    `- Condiciones de compra al mayor: ${PUBLIC_SITE.commercialTerms.audience.toLowerCase()}. Las condiciones comerciales se confirman con un asesor al abrir la cuenta.`,
     `- Cómo se asignan los precios: ${PUBLIC_SITE.commercialTerms.pricing}`,
     `- Cobertura de despacho: ${PUBLIC_SITE.commercialTerms.shipping} Regiones: ${coverageRegions}.`,
     `- Cómo se abre una cuenta mayorista: ${openAccountUrl}.`,

@@ -1,7 +1,7 @@
 /*
  * 🚨 Montserrat AND IBM Plex Mono in the same request. The outgoing sans and the mono were
  * imported on one line, so swapping that line for Montserrat alone would silently drop the mono
- * to generic `monospace` — taking with it the top "DESPACHOS GRATIS" banner, every $250, the
+ * to generic `monospace` — taking with it the top "DESPACHOS GRATIS" banner, the
  * eyebrows and the stats. The brand manual only specifies the sans; the mono stays.
  */
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
@@ -33,7 +33,7 @@ the actual brand manual, and following it would have taken you further away.
 
 2. TYPOGRAPHY:
    - Sans (Montserrat): the manual's web face.
-   - Mono (IBM Plex Mono): technical data, SKU codes and the $250 callouts. Kept
+   - Mono (IBM Plex Mono): technical data, SKU codes and numeric callouts. Kept
      on purpose — see the note above the @import.
    - There used to be `font-feature-settings: "cv02","cv03","cv04","cv11"` on body.
      Those were character variants of the previous sans; Montserrat has none of

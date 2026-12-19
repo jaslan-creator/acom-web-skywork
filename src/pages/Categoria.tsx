@@ -64,14 +64,10 @@ export default function Categoria({ categoryId }: { categoryId: CategoryId }) {
           <h2 className="text-2xl font-bold sm:text-3xl">Condiciones mayoristas</h2>
           <ul className="mt-6 space-y-3 text-muted-foreground">
             <li>
-              Pedido mínimo:{" "}
-              <span className="font-mono font-semibold text-foreground">
-                ${BUSINESS_CONFIG.MIN_ORDER_USD} USD
-              </span>
-              .
+              Distribución mayorista B2B en Venezuela, con marcas originales para comercios establecidos.
             </li>
             <li>
-              Despacho gratis a nivel nacional en las {coverage.length} regiones de Venezuela, sujeto a
+              Envío gratis a nivel nacional en las {coverage.length} regiones de Venezuela, sujeto a
               coordinación y disponibilidad.
             </li>
             <li>Respuesta comercial en {BUSINESS_CONFIG.RESPONSE_TIME_EXPECTATION}.</li>
